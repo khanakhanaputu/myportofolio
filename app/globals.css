@@ -382,6 +382,54 @@ button:disabled,
 }
 
 /* ---------------------------------------------------------------------------
+   Tech stack: a modular grid of equal cells divided by hairlines.
+   Logos sit in grayscale so their brand colors don't fight the red; hover restores them.
+--------------------------------------------------------------------------- */
+
+/* hairline lattice drawn by the cells' own borders, so a short last row leaves
+   empty space rather than a filled gray block */
+.skill-grid {
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.skill-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 96px;
+  padding: 12px 14px 14px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+  transition: background-color 250ms ease;
+}
+
+.skill-cell:hover {
+  background: var(--bg);
+}
+
+.skill-logo {
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition: filter 250ms ease, opacity 250ms ease;
+}
+
+.skill-cell:hover .skill-logo {
+  filter: none;
+  opacity: 1;
+}
+
+/* dark marks (Go, MySQL) disappear on a dark cell in plain grayscale: lift them */
+[data-theme="dark"] .skill-logo {
+  filter: grayscale(1) brightness(1.9) contrast(0.9);
+}
+
+[data-theme="dark"] .skill-cell:hover .skill-logo {
+  filter: none;
+}
+
+/* ---------------------------------------------------------------------------
    Materials
 --------------------------------------------------------------------------- */
 
@@ -390,6 +438,27 @@ button:disabled,
   background: var(--nav-bg);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+/* ---------------------------------------------------------------------------
+   Navbar: slides away while reading downward, back on any upward scroll.
+   The active-link marker slides between links rather than jumping.
+--------------------------------------------------------------------------- */
+
+.nav-bar {
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-bar[data-hidden="true"] {
+  transform: translate3d(0, -100%, 0);
+}
+
+.nav-marker {
+  opacity: 0;
+  transition:
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease;
 }
 
 /* ---------------------------------------------------------------------------
@@ -635,6 +704,16 @@ button:disabled,
   background: var(--accent);
 }
 
+/* the label only shows in the label state, so "Open" never lingers over plain links */
+.cursor-label {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.cursor[data-state="label"] .cursor-label {
+  opacity: 1;
+}
+
 .cursor[data-pressed="true"] .cursor-ring {
   transform: scale(0.85);
 }
@@ -675,6 +754,11 @@ button:disabled,
 
   .cursor {
     display: none;
+  }
+
+  .nav-bar,
+  .nav-marker {
+    transition: none;
   }
 }
 

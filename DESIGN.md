@@ -17,7 +17,9 @@ Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
 | Hairline rules in ink | The grid made visible: meta row, hero divider, project rows, facts strip, footer. |
 | Hero: two-line red heading; meta text on a red dot field; a red block with the TISS Valley photograph printed over it and "Portofolio" crossing the block edge | The reference's opening composition, built from real material (a site the owner built). The photo uses `mix-blend-mode: luminosity`: gray over the page in both themes, red over the block. The crossing word is two copies, the white one clipped to the block's 55% edge, so the switch is exact at every width. |
 | Section headings in red with pale red bars and a + mark | The reference's "Creative inspiration" treatment. |
-| What I work with as ruled rows: title left, items right | The reference's sub-section pattern. |
+| What I work with: group title and count on the left, a modular grid of equal cells on the right (index, name, logo) | Every item gets the same cell whether or not it has a logo, so the rhythm never breaks. Logos sit in grayscale so brand colors don't fight the red, and return to color on hover. The lattice is drawn by cell borders, so a short last row leaves space, not a gray block. |
+| Desktop nav on the 12-column grid: name and role, live Bali time and availability, numbered links, Contact | Fills the bar with real information instead of empty space. A red marker slides to the active link; a red rule along the bottom shows how far down the page you are. |
+| Nav hides while scrolling down, returns on any upward scroll, near the top edge, on keyboard focus, and right after a nav click | Keeps the pinned work gallery clear while still being one gesture away. |
 | About poster on a red ground, portrait in plain black and white | The red ground is the reference's; the owner asked for the face to stay gray rather than printed red. Small notes on red are near-black. |
 | Project numerals 01, 02, 03 at display size | Numerals as composition elements, a Swiss signature. |
 | ZENTIX row set in reverse (ink ground) | Breaks the rhythm of three rows; ZENTIX is the DevOps-only project, the "invisible" side of the work. |

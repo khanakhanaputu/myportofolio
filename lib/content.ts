@@ -133,7 +133,7 @@ export const about = {
     {
       label: "Backend",
       primary: true,
-      items: ["PHP", "Laravel", "Go", "Node.js", "PostgreSQL", "MySQL", "Eloquent ORM", "REST API"],
+      items: ["PHP", "Laravel", "Go", "Node.js", "PostgreSQL", "MySQL"],
     },
     {
       label: "DevOps",

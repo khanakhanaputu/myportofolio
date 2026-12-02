@@ -57,12 +57,10 @@ export default function About() {
 
         <Reveal className="mt-20 md:mt-28">
           <h3 className="type-section heading-red">What I work with</h3>
-          {/* one ruled row per group, as the reference's sub-sections: title left, content right */}
-          <div className="mt-10">
-            {about.skills.map((group) => (
-              <div key={group.label} className="grid gap-4 border-t border-rule py-7 md:grid-cols-12 md:gap-8">
-                <SkillList group={group} />
-              </div>
+          {/* one ruled row per group: title and count on the left, a modular grid of cells on the right */}
+          <div className="mt-10 border-b border-rule">
+            {about.skills.map((group, g) => (
+              <SkillRow key={group.label} group={group} groupIndex={g} />
             ))}
           </div>
         </Reveal>
@@ -71,20 +69,36 @@ export default function About() {
   );
 }
 
-function SkillList({ group }: { group: SkillGroup }) {
+function SkillRow({ group, groupIndex }: { group: SkillGroup; groupIndex: number }) {
   return (
-    <>
-      <h4 className="text-[24px] font-medium tracking-[-0.02em] md:col-span-4">{group.label}</h4>
-      <ul className="flex flex-wrap gap-x-5 gap-y-3 md:col-span-8 md:pt-1.5">
-        {group.items.map((item) => (
-          <li key={item} className="inline-flex items-center gap-2 text-[15px] text-secondary">
+    <div className="grid gap-5 border-t border-rule py-8 md:grid-cols-12 md:gap-8">
+      <div className="md:col-span-3">
+        <h4 className="text-[24px] font-medium tracking-[-0.02em]">{group.label}</h4>
+        <p className="mt-1 text-[13px] text-secondary">
+          {group.items.length} {group.items.length === 1 ? "tool" : "tools"}
+        </p>
+      </div>
+
+      {/* every item gets the same cell, logo or not, so the rhythm never breaks */}
+      <ul className="skill-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 md:col-span-9">
+        {group.items.map((item, i) => (
+          <li key={item} className="skill-cell">
+            <span aria-hidden="true" className="font-mono text-[11px] text-secondary tabular-nums">
+              {String(groupIndex + 1)}.{String(i + 1).padStart(2, "0")}
+            </span>
             {logos[item] && (
-              <Image src={logos[item]} alt="" width={20} height={20} className="size-5 object-contain" />
+              <Image
+                src={logos[item]}
+                alt=""
+                width={22}
+                height={22}
+                className="skill-logo absolute top-3 right-3 size-[22px] object-contain"
+              />
             )}
-            {item}
+            <span className="mt-auto text-[16px] leading-tight text-primary">{item}</span>
           </li>
         ))}
       </ul>
-    </>
+    </div>
   );
 }
