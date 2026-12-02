@@ -8,7 +8,7 @@ export default function Highlights() {
 
   return (
     <section aria-label="At a glance" className="mx-auto max-w-[1100px] px-4 pt-16 pb-section sm:px-6 md:pt-20">
-      <Reveal className="grid border-y border-line md:grid-cols-[1.4fr_1fr_1fr]">
+      <Reveal className="grid border-y border-rule md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="py-8 md:py-10 md:pr-10">
           <p className="text-[14px] text-tertiary">{currently.label}</p>
           <p className="mt-2 text-[21px] leading-snug font-semibold tracking-[-0.02em]">

@@ -1,4 +1,6 @@
 import CopyEmail from "./CopyEmail";
+import Magnetic from "./Magnetic";
+import Reveal from "./Reveal";
 import { PrimaryButton } from "./ui";
 import { footer, profile } from "@/lib/content";
 
@@ -18,19 +20,21 @@ export default function Footer() {
     <footer id="contact" className="bg-surface transition-colors duration-500">
       <div className="mx-auto max-w-[1100px] px-4 py-section sm:px-6 md:py-section-lg">
         <div className="flex flex-col items-center text-center">
-          <h2 className="type-hero text-balance">
+          <Reveal as="h2" className="reveal-clip type-hero text-balance">
             {footer.headline}
             <br />
-            {footer.sub}
-          </h2>
+            <span className="text-accent">{footer.sub}</span>
+          </Reveal>
 
           <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-            <PrimaryButton href={`mailto:${profile.email}`}>{footer.cta}</PrimaryButton>
+            <Magnetic>
+              <PrimaryButton href={`mailto:${profile.email}`}>{footer.cta}</PrimaryButton>
+            </Magnetic>
             <CopyEmail email={profile.email} />
           </div>
         </div>
 
-        <div className="mt-28 grid gap-8 border-t border-line pt-10 text-[14px] sm:grid-cols-3">
+        <div className="mt-28 grid gap-8 border-t border-rule pt-10 text-[14px] sm:grid-cols-3">
           <div>
             <p className="text-[15px] font-semibold tracking-[-0.02em]">{profile.fullName}</p>
             <p className="mt-1 text-secondary">

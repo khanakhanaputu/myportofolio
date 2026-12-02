@@ -4,51 +4,56 @@
 
 /* ---------------------------------------------------------------------------
    Design tokens. Direction and reasons live in DESIGN.md.
-   Monochrome sage, taken from the owner's reference: sage-tinted neutrals,
-   charcoal ink, no hue accent. Buttons are filled with the ink color.
+   Swiss: white, black, one red. Square corners, hairline rules, one grotesk family.
    Contrast checked with contrast-check.py (antislop-human).
 --------------------------------------------------------------------------- */
 
 :root {
-  --bg: #eef0ec;
-  --bg-secondary: #e2e5df;
-  --card: #f8f9f6;
-  --text-primary: #222522; /* 13.51 on bg */
-  --text-secondary: #545954; /* 6.24 on bg, 5.63 on surface, 6.77 on card */
-  --text-tertiary: #545954;
-  --border: #c9cdc6;
-  --accent: #222522; /* white text: 15.49 */
-  --accent-hover: #3a3e3a; /* white text: 10.88 */
+  --bg: #ffffff;
+  --bg-secondary: #f4f4f4;
+  --card: #ffffff;
+  --text-primary: #0a0a0a; /* 19.80 on #fff */
+  --text-secondary: #555555; /* 7.46 on #fff, 6.78 on #f4f4f4 */
+  --text-tertiary: #555555;
+  --border: #d9d9d9;
+  --rule: #0a0a0a;
+  --accent: #e4002b; /* Swiss red. Large type and fills only: white on it 4.85 */
+  --accent-hover: #c40025; /* white on it 6.22 */
   --on-accent: #ffffff;
-  --link: #222522; /* links are ink and always underlined */
-  --nav-bg: rgba(238, 240, 236, 0.78);
-  --nav-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
-  --image-shadow: 0 30px 60px -20px rgba(20, 30, 20, 0.28);
-  --browser-bar: #e6e8e4;
-  --browser-edge: rgba(0, 0, 0, 0.08);
-  --browser-url: #d6d9d4;
-  --browser-url-text: #3a3e3a;
+  --ink-button: #0a0a0a;
+  --on-ink-button: #ffffff;
+  --link: #0a0a0a; /* links are ink, always underlined, red on hover */
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --nav-shadow: none;
+  --image-shadow: none;
+  --browser-bar: #ececec;
+  --browser-edge: #0a0a0a;
+  --browser-url: #dcdcdc;
+  --browser-url-text: #2a2a2a;
 }
 
 [data-theme="dark"] {
-  --bg: #111311;
-  --bg-secondary: #181b18;
-  --card: #222622;
-  --text-primary: #e9ece8; /* 15.67 on bg */
-  --text-secondary: #a3a8a3; /* 7.72 on bg, 7.19 on surface, 6.35 on card */
-  --text-tertiary: #a3a8a3;
-  --border: #343934;
-  --accent: #e9ece8; /* dark text: 15.67 */
-  --accent-hover: #c9cdc8; /* dark text: 11.60 */
-  --on-accent: #111311;
-  --link: #e9ece8;
-  --nav-bg: rgba(17, 19, 17, 0.78);
-  --nav-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-  --image-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
-  --browser-bar: #2a2e2a;
-  --browser-edge: rgba(255, 255, 255, 0.1);
-  --browser-url: #383d38;
-  --browser-url-text: #d6d9d4;
+  --bg: #0a0a0a;
+  --bg-secondary: #141414;
+  --card: #1a1a1a;
+  --text-primary: #f2f2f2; /* 17.68 on #0a0a0a */
+  --text-secondary: #a6a6a6; /* 8.13 on bg, 7.57 on surface */
+  --text-tertiary: #a6a6a6;
+  --border: #2e2e2e;
+  --rule: #f2f2f2;
+  --accent: #ff4d5e; /* 6.10 on #0a0a0a; dark text on it 6.10 */
+  --accent-hover: #ff7380;
+  --on-accent: #0a0a0a;
+  --ink-button: #f2f2f2;
+  --on-ink-button: #0a0a0a;
+  --link: #f2f2f2;
+  --nav-bg: rgba(10, 10, 10, 0.82);
+  --nav-shadow: none;
+  --image-shadow: none;
+  --browser-bar: #222222;
+  --browser-edge: #3a3a3a;
+  --browser-url: #333333;
+  --browser-url-text: #dcdcdc;
 }
 
 @theme inline {
@@ -59,33 +64,35 @@
   --color-secondary: var(--text-secondary);
   --color-tertiary: var(--text-tertiary);
   --color-line: var(--border);
+  --color-rule: var(--rule);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-link: var(--link);
   --color-on-accent: var(--on-accent);
+  --color-ink: var(--ink-button);
+  --color-on-ink: var(--on-ink-button);
+  --color-link: var(--link);
 
-  /* System font first: SF Pro on Apple devices, Inter everywhere else */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-    var(--font-inter), "Helvetica Neue", sans-serif;
-  /* headings: Plus Jakarta Sans, the geometric bold face of the reference */
-  --font-display: var(--font-jakarta), var(--font-inter), sans-serif;
+  /* one family, as Swiss asks: Inter Tight, falling back to Helvetica Neue / Arial */
+  --font-sans: var(--font-grotesk), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-grotesk), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 
   --spacing-section: 7.5rem;
   --spacing-section-lg: 10rem;
 
-  --radius-pill: 999px;
-  --radius-sm-card: 18px;
-  --radius-card: 28px;
-  --radius-image: 28px;
-  --radius-tile: 36px;
+  /* square everything */
+  --radius-pill: 0px;
+  --radius-sm-card: 0px;
+  --radius-card: 0px;
+  --radius-image: 0px;
+  --radius-tile: 0px;
 }
 
 /* ---------------------------------------------------------------------------
    Base
 --------------------------------------------------------------------------- */
 
-/* in the base layer so border utilities (border-transparent, border-line/70) can override it */
+/* in the base layer so border utilities can override it */
 @layer base {
   * {
     border-color: var(--border);
@@ -100,10 +107,23 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 72px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lenis drives the smooth scroll; native smooth scroll would fight it */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {
@@ -111,8 +131,8 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
-  line-height: 1.47;
-  letter-spacing: -0.011em;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   overflow-x: hidden;
   transition: background-color 400ms ease, color 400ms ease;
 }
@@ -138,9 +158,8 @@ button:disabled,
 }
 
 :focus-visible {
-  outline: 2px solid var(--link);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -150,25 +169,25 @@ button:disabled,
 .type-hero {
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 8vw, 6.5rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
 }
 
 .type-section {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5vw, 4.25rem);
-  font-weight: 800;
-  letter-spacing: -0.032em;
-  line-height: 1.06;
+  font-size: clamp(2.25rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .type-project {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
 }
 
 .type-body {
@@ -178,85 +197,114 @@ button:disabled,
   color: var(--text-secondary);
 }
 
+/* oversized numerals as composition: project indexes */
+.numeral {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 13vw, 11rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------------------------------------------------------------------------
-   Hero: sage surface, ghost watermark behind a three-line headline.
-   Contrast: ink #222522 on #cdd0cc 9.95, quiet #5c605c 4.11 (display size, needs 3.0),
-   sub #3f433f 6.47; dark ink #eceeec on #151715 15.45, quiet #8b8f8b 5.49.
+   Hero
+   quiet line: #767676 on #fff 4.54, #8c8c8c on #0a0a0a 6.0 (display size needs 3.0)
 --------------------------------------------------------------------------- */
 
 .hero {
-  --hero-bg: #cdd0cc;
-  --hero-ink: #222522;
-  --hero-quiet: #5c605c;
-  --hero-sub: #3f433f;
-  --hero-ghost: #d9dcd8;
-  background: var(--hero-bg);
+  --hero-ink: var(--text-primary);
+  --hero-quiet: #767676;
+  --hero-sub: var(--text-secondary);
   color: var(--hero-ink);
 }
 
 [data-theme="dark"] .hero {
-  --hero-bg: #151715;
-  --hero-ink: #eceeec;
-  --hero-quiet: #8b8f8b;
-  --hero-sub: #b4b8b4;
-  --hero-ghost: #1f221f;
-}
-
-.hero-ghost {
-  font-family: var(--font-display);
-  font-size: 15.5vw;
-  font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: var(--hero-ghost);
+  --hero-quiet: #8c8c8c;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6.4vw, 5.75rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-size: clamp(2.75rem, 7.2vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
 }
 
-.hero-title > span {
+/* each line is a mask; the text inside slides up into it on load */
+.hero-title .line {
   display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
 }
 
-/* from lg up each line stays whole, so the headline is always three lines */
-@media (min-width: 1024px) {
-  .hero-title > span {
-    white-space: nowrap;
-  }
+.hero-title .line > span {
+  display: block;
+  animation: line-in 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(120ms + var(--i, 0) * 90ms);
 }
 
 .hero-title .quiet {
   color: var(--hero-quiet);
 }
 
-/* About poster: same sage surface as the hero, so the page's two portraits of the
-   brand (hero type, About photo) share one material */
+@keyframes line-in {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* supporting copy fades in after the headline has landed */
+.fade-in {
+  animation: fade-in 900ms ease both;
+  animation-delay: var(--delay, 500ms);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* giant red wordmark, cropped by the hero's bottom edge, drifts left as you scroll */
+.wordmark-track {
+  --p: 0;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 17vw;
+  font-weight: 700;
+  line-height: 0.74;
+  letter-spacing: -0.06em;
+  color: var(--accent);
+  white-space: nowrap;
+  transform: translate3d(calc(var(--p) * -14%), 0, 0);
+  transition: transform 120ms linear;
+}
+
+/* ---------------------------------------------------------------------------
+   About poster
+--------------------------------------------------------------------------- */
+
 .poster {
-  --hero-bg: #cdd0cc;
-  --hero-sub: #3f433f;
-  --poster-ink: #222522;
-  background: var(--hero-bg);
+  --poster-ink: var(--text-primary);
+  --hero-sub: var(--text-secondary);
+  background: var(--bg-secondary);
 }
 
-[data-theme="dark"] .poster {
-  --hero-bg: #151715;
-  --hero-sub: #b4b8b4;
-  --poster-ink: #eceeec;
-}
-
-/* kept clear of the portrait: the cut-out's soft hair edge makes any overlap look broken */
 .poster-title {
   font-family: var(--font-display);
   font-size: clamp(2rem, 5.4vw, 4.75rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
   color: var(--poster-ink);
 }
 
@@ -266,9 +314,9 @@ button:disabled,
   color: var(--hero-sub);
 }
 
-/* the About portrait: black and white to match the reference and the sage palette */
+/* black and white portrait: Swiss photography, and it hides the cut-out's color fringe */
 .portrait {
-  filter: grayscale(1) contrast(1.06);
+  filter: grayscale(1) contrast(1.08);
 }
 
 /* ---------------------------------------------------------------------------
@@ -278,23 +326,18 @@ button:disabled,
 /* The nav is the only glass surface: content scrolls under it. */
 .glass {
   background: var(--nav-bg);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
-
 /* ---------------------------------------------------------------------------
-   Safari-style window for the desktop screenshots (1800 x 805).
-   The window keeps the image's own aspect ratio, so nothing is cropped or upscaled.
+   Browser window for the desktop screenshots (1800 x 805), square and ruled.
 --------------------------------------------------------------------------- */
 
 .browser {
   overflow: hidden;
-  border-radius: 12px;
   background: var(--browser-bar);
-  box-shadow:
-    0 0 0 1px var(--browser-edge),
-    var(--image-shadow);
+  box-shadow: 0 0 0 1px var(--browser-edge);
 }
 
 .browser-bar {
@@ -304,6 +347,7 @@ button:disabled,
   height: 30px;
   padding: 0 12px;
   background: var(--browser-bar);
+  border-bottom: 1px solid var(--browser-edge);
 }
 
 .browser-lights {
@@ -336,7 +380,6 @@ button:disabled,
   height: 20px;
   padding: 0 12px;
   transform: translateX(-50%);
-  border-radius: 6px;
   background: var(--browser-url);
   color: var(--browser-url-text);
   font-size: 11px;
@@ -363,8 +406,7 @@ button:disabled,
 }
 
 /* ---------------------------------------------------------------------------
-   Scroll-linked motion, the site's one motion motif.
-   --p (0 to 1) is written by <ScrollProgress>; only transform is animated.
+   Scroll-linked motion. --p (0 to 1) is written by <ScrollProgress>.
 --------------------------------------------------------------------------- */
 
 .rise {
@@ -376,8 +418,19 @@ button:disabled,
   transition: transform 120ms linear;
 }
 
+/* the timeline rule draws itself as the list scrolls through the viewport */
+.timeline {
+  --p: 0;
+}
+
+.timeline-line {
+  transform-origin: top;
+  transform: scaleY(clamp(0, (var(--p) - 0.12) * 1.9, 1));
+  transition: transform 120ms linear;
+}
+
 /* ---------------------------------------------------------------------------
-   Reveal: one block per section rises into place, text does not move on its own.
+   Reveal: blocks rise into place; headings wipe up from behind a mask.
 --------------------------------------------------------------------------- */
 
 .reveal {
@@ -392,6 +445,19 @@ button:disabled,
   transform: none;
 }
 
+.reveal.reveal-clip {
+  opacity: 1;
+  transform: translate3d(0, 0.35em, 0);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.reveal-clip[data-visible="true"] {
+  transform: none;
+  clip-path: inset(0 0 -0.2em 0);
+}
+
 /* Press feedback on pointer-down, instant */
 .pressable {
   transition: transform 100ms ease-out, background-color 300ms ease, color 300ms ease,
@@ -403,25 +469,94 @@ button:disabled,
 }
 
 /* ---------------------------------------------------------------------------
+   Cursor follower: a ring that trails the native cursor on a spring.
+   The native cursor stays visible, so pointer affordances are never lost.
+--------------------------------------------------------------------------- */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  transition:
+    width 350ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 350ms cubic-bezier(0.16, 1, 0.3, 1),
+    margin 350ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 250ms ease,
+    opacity 250ms ease,
+    transform 150ms ease-out;
+}
+
+.cursor[data-state="link"] .cursor-ring {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.cursor[data-state="label"] .cursor-ring {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: var(--accent);
+}
+
+.cursor[data-pressed="true"] .cursor-ring {
+  transform: scale(0.85);
+}
+
+.cursor[data-hidden="true"] .cursor-ring {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------------------
    Accessibility preferences
 --------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .reveal {
+  .reveal,
+  .reveal.reveal-clip {
     transform: none;
+    clip-path: none;
     transition: opacity 200ms ease;
   }
 
-  .rise > * {
+  .hero-title .line > span,
+  .fade-in {
+    animation: none;
+  }
+
+  .rise > *,
+  .wordmark {
+    transform: none;
+  }
+
+  .timeline-line {
     transform: none;
   }
 
   .pressable:active {
     transform: none;
+  }
+
+  .cursor {
+    display: none;
   }
 }
 

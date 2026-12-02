@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import ScrollProgress from "./ScrollProgress";
 import { education, experience, type Entry } from "@/lib/content";
 
 export default function Experience() {
@@ -6,7 +7,9 @@ export default function Experience() {
     <section id="experience" className="mx-auto max-w-[1100px] px-4 py-section sm:px-6 md:py-section-lg">
       <div className="grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-20">
         <div className="md:sticky md:top-32 md:self-start">
-          <h2 className="type-section">Experience</h2>
+          <Reveal as="h2" className="reveal-clip type-section">
+            Experience
+          </Reveal>
           <p className="mt-4 text-[17px] text-secondary">
             {experience.length} roles since 2022,{" "}
             {experience.filter((e) => e.period.includes("Now")).length} of them current.
@@ -14,9 +17,7 @@ export default function Experience() {
         </div>
 
         <div>
-          <Reveal>
-            <Timeline entries={experience} level="h3" />
-          </Reveal>
+          <Timeline entries={experience} level="h3" />
 
           <h3 className="mt-20 text-[28px] font-semibold tracking-[-0.03em]">Education</h3>
           <div className="mt-8">
@@ -30,21 +31,24 @@ export default function Experience() {
 
 function Timeline({ entries, level: Heading }: { entries: Entry[]; level: "h3" | "h4" }) {
   return (
-    <ol className="relative border-l border-line/80 pl-8 sm:pl-10">
+    // the rule on the left draws itself as the list scrolls past
+    <ScrollProgress className="timeline relative">
+      <span aria-hidden="true" className="timeline-line absolute top-0 bottom-0 left-0 w-px bg-rule" />
+      <ol className="relative pl-8 sm:pl-10">
       {entries.map((entry) => {
         const current = entry.period.includes("Now");
         return (
           <li key={entry.org + entry.period} className="relative pb-12 last:pb-0">
             <span
               aria-hidden="true"
-              className={`absolute top-2 -left-[calc(2rem+5px)] size-[9px] rounded-full ring-4 ring-bg sm:-left-[calc(2.5rem+5px)] ${
-                current ? "bg-accent" : "bg-line"
+              className={`absolute top-2 -left-[calc(2rem+5px)] size-[9px] ring-4 ring-bg sm:-left-[calc(2.5rem+5px)] ${
+                current ? "bg-accent" : "bg-rule"
               }`}
             />
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <p className="font-mono text-[13px] text-tertiary">{entry.period}</p>
               {current && (
-                <span className="rounded-pill bg-accent/10 px-2.5 py-0.5 text-[12px] font-semibold text-link">
+                <span className="bg-accent/10 px-2.5 py-0.5 text-[12px] font-semibold text-primary">
                   Current
                 </span>
               )}
@@ -59,6 +63,7 @@ function Timeline({ entries, level: Heading }: { entries: Entry[]; level: "h3" |
           </li>
         );
       })}
-    </ol>
+      </ol>
+    </ScrollProgress>
   );
 }

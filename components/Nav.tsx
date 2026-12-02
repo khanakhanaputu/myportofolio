@@ -77,7 +77,7 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`border-b transition-[background-color,border-color] duration-300 ${
-          solid ? "glass border-line/70" : "border-transparent bg-transparent"
+          solid ? "glass border-rule" : "border-transparent bg-transparent"
         }`}
       >
         <nav
@@ -86,7 +86,7 @@ export default function Nav() {
         >
           <a
             href="#top"
-            className="inline-flex min-h-11 items-center font-display text-[17px] font-extrabold tracking-[-0.02em] text-primary"
+            className="inline-flex min-h-11 items-center font-display text-[17px] font-bold tracking-[-0.03em] text-primary"
           >
             {profile.name}
           </a>
@@ -99,7 +99,7 @@ export default function Nav() {
                     href={link.href}
                     aria-current={active === link.href ? "true" : undefined}
                     className={`inline-flex min-h-11 items-center px-3.5 text-[14px] transition-colors duration-200 hover:text-primary ${
-                      active === link.href ? "font-semibold text-primary" : "text-primary"
+                      active === link.href ? "text-primary underline decoration-accent decoration-2 underline-offset-[6px]" : "text-primary"
                     }`}
                   >
                     {link.label}
@@ -113,7 +113,7 @@ export default function Nav() {
                   aria-current={active === contact.href ? "true" : undefined}
                   className="pressable group inline-flex min-h-11 items-center"
                 >
-                  <span className="rounded-pill bg-accent px-4 py-1.5 text-[13px] font-medium text-on-accent transition-colors duration-300 group-hover:bg-accent-hover">
+                  <span className="bg-ink px-4 py-1.5 text-[13px] font-medium text-on-ink transition-colors duration-300 group-hover:bg-accent group-hover:text-on-accent">
                     {contact.label}
                   </span>
                 </a>
@@ -159,7 +159,7 @@ export default function Nav() {
                 onClick={() => setOpen(false)}
                 aria-current={active === link.href ? "true" : undefined}
                 className={`flex min-h-14 items-center text-[28px] font-semibold tracking-[-0.03em] ${
-                  active === link.href ? "text-primary underline decoration-2 underline-offset-8" : "text-primary"
+                  active === link.href ? "text-primary underline decoration-accent decoration-2 underline-offset-8" : "text-primary"
                 }`}
               >
                 {link.label}

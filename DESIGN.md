@@ -1,35 +1,38 @@
-# Design direction
+# Design direction (branch: design/swiss)
 
 Portfolio of Putu Khana, backend and DevOps engineer. Readers are recruiters and clients who skim, then open the live sites.
 
-**Direction:** started as an Apple product-page style; the owner then supplied a reference that moved it to monochrome sage: sage-tinted neutrals, charcoal ink, a heavy geometric display face, a ghost watermark, black-and-white portrait.
+**Direction:** Swiss. White, black and one red; square corners; hairline rules as structure; one grotesk family; oversized numerals as composition. This branch exists to compare against the monochrome sage version on `redesign/sage-portfolio`.
 
-Dial: ENERGY 2 / RHYTHM 2 / MOTION 2
+Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
 
 ## Decisions and the reason for each
 
 | Decision | Reason |
 | --- | --- |
-| Monochrome sage palette, no hue accent | From the owner's reference. Buttons are filled with the ink color; links are ink and always underlined, so they never rely on color alone. |
-| Hero on a sage surface with a ghost "PORTOFOLIO" watermark | Owner-supplied reference and spelling. The darker sage sets the hero apart from the lighter page below. |
-| Hero is type only: three-line headline left, subline and actions on its baseline at right | The owner moved the portrait to About. Aligning the copy to the headline's baseline keeps the right column from reading as empty. |
-| "you don't see." one step quieter than the first line | Keeps the idea of the headline: the second half is the part that recedes. |
-| One button plus the real email address | One action and one direct contact. |
-| About opens with a poster: cut-out portrait bottom right of centre, uppercase headline top left, short notes around it | Follows the owner's second reference (an editorial photo poster). The headline is kept clear of the portrait, because the cut-out's soft hair edge breaks any letters that cross it. Notes are real facts from the resume; on phones the side notes move under the poster. Grayscale matches the sage palette and hides the cut-out's color fringe. |
-| Plus Jakarta Sans 800 for headings, system font (SF Pro / Inter) for body | Jakarta matches the heavy geometric face of the reference; body text stays on the system font for reading. |
-| Tracking tightens and leading drops as type grows | Large display text looks loose at default spacing; body text needs the opposite. |
-| Project screenshots in Safari-style windows (Work section) | The screenshots are desktop captures (1800 x 805). The window keeps their aspect ratio, so nothing is cropped or upscaled, and the address bar shows the real domain. |
-| Windows move with scroll, everything else stays still | The identity motif. One kind of motion, tied 1:1 to the scroll position, so the page has one moving focal point per screen. |
-| Glass only on the nav | Content scrolls under the nav; nothing else floats over content. |
-| Nav is a thin full-width bar, clear at the top, glass with a hairline once scrolled | The material appears only where content actually passes under it. A floating pill nav is the template look. |
-| Contact is the only filled item in the nav, as a small pill inside a 44px link | It is the one action a visitor takes from anywhere on the page; the small visual keeps the bar light while the tap area stays usable. |
-| Mobile menu: large links in a panel, page dimmed behind it | Dimming keeps the menu the only thing in focus, and a tap on the dimmed page closes it. |
-| Facts strip with hairlines under the hero, not cards | Three short facts read faster as one row than as three boxes. |
-| Project tiles: copy on top, window rising from the bottom edge; ZENTIX tile is dark | Landscape shots need the full tile width. The dark tile breaks the rhythm of three similar tiles, and ZENTIX is the DevOps-only project, the "invisible" side of the work. |
-| Backend and DevOps get large cards, Frontend and Tools a plain list | Matches the actual weight of the work. |
-| Arrow icon only on links that leave the site | The arrow tells the reader a new tab is coming. Internal links and buttons don't need it. |
-| Availability stated in words next to the Bali clock | It sits beside the time zone, where a remote client needs it. No status dot. |
-| Light and dark themes, following the OS by default | No brand reason to force either; the toggle is in the nav. |
+| White, black, Swiss red `#e4002b` (dark theme `#ff4d5e`) | The Swiss palette: neutral ground and one deliberate accent. Red is reserved for large type (the wordmark, project numerals, the footer line), the focus ring, the cursor and the active nav mark, because red small text on gray only reaches 4.41:1. |
+| Buttons are solid ink, turning red on hover | Ink keeps the filled button calm; red on hover ties interaction to the accent. White on red is 4.85:1. |
+| Inter Tight for everything | One family, as Swiss asks, with Helvetica Neue / Arial as fallback. |
+| Square corners everywhere | Swiss geometry; radius tokens are set to 0. |
+| Hairline rules in ink | The grid made visible: meta row, hero divider, project rows, facts strip, footer. |
+| Hero: meta row, three-line headline, ruled action row, giant red "PORTOFOLIO" cropped by the section edge | Poster composition. The wordmark is decorative (aria-hidden); the h1 carries the message. |
+| Project numerals 01, 02, 03 at display size | Numerals as composition elements, a Swiss signature. |
+| ZENTIX row set in reverse (ink ground) | Breaks the rhythm of three rows; ZENTIX is the DevOps-only project, the "invisible" side of the work. |
+| About poster: portrait cut-out with notes around it | The owner's reference. Grayscale suits Swiss photography and hides the cut-out's color fringe. |
+| Links in ink, always underlined, red underline on hover | Never color alone. |
+
+## Motion (MOTION 3)
+
+| Motion | Purpose |
+| --- | --- |
+| Lenis smooth scroll on wheel and in-page links | Requested by the owner. Touch scrolling stays native; off for reduced motion. In-page links update the URL and move focus to the target. |
+| Hero lines slide up out of masks, staggered 90 ms | The headline arrives as the first thing you read; supporting copy fades in after it. |
+| Section headings wipe up from a mask | Marks the start of each section. |
+| Wordmark drifts left with scroll | Ties the hero to the act of scrolling. |
+| Project windows rise out of their row | Carries over from the earlier versions. |
+| Timeline rule draws as the list scrolls | Shows progress through the roles. |
+| Cursor ring trails the pointer, grows on links, shows "Open" on project shots | Requested by the owner. Mouse and trackpad only; the native cursor stays visible so the pointer affordance is never lost; hidden for reduced motion. |
+| Magnetic primary buttons | A small pull toward the pointer on the two main actions. |
 
 ## Rules to keep
 
@@ -37,3 +40,4 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 2
 - Every number on the page comes from `lib/content.ts`, which mirrors the resume.
 - Text contrast at least 4.5:1 in both themes (checked with the antislop-human contrast script).
 - Tap targets at least 44px.
+- Every motion stops under `prefers-reduced-motion: reduce`.
