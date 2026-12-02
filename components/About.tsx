@@ -8,7 +8,7 @@ export default function About() {
       <div id="about" className="mx-auto max-w-[1100px] px-4 py-section sm:px-6 md:py-section-lg">
         {/* Poster: headline top left, cut-out portrait standing at the bottom, short notes and
             a dot field around it, as in the owner's reference. On phones the notes stack in the
-            left column beside the portrait and the section number anchors the corner. */}
+            left column beside the portrait. */}
         <div className="poster relative overflow-hidden rounded-tile">
           {/* phones: a fixed height (an aspect ratio plus a min-height would widen the box past the poster) */}
           <div className="relative h-[560px] sm:aspect-[4/3] sm:h-auto lg:aspect-[16/10]">
@@ -41,15 +41,11 @@ export default function About() {
             </h2>
 
             {/* phones: the three notes stacked in the left column, beside the portrait */}
-            <ul className="poster-note absolute bottom-[128px] left-6 z-10 w-[40%] space-y-2.5 text-[12px] sm:hidden">
+            <ul className="poster-note absolute bottom-6 left-6 z-10 w-[40%] space-y-2.5 text-[12px] sm:hidden">
               <li>{about.poster.role}</li>
               <li>{about.poster.topRight}</li>
               <li>{about.poster.bottomLeft}</li>
             </ul>
-            {/* the About section's number, as in the nav */}
-            <p aria-hidden="true" className="poster-numeral absolute bottom-3 left-5 sm:hidden">
-              02
-            </p>
 
             {/* larger screens: notes top right and bottom left, clear of the portrait */}
             <div className="poster-note absolute top-8 right-10 hidden max-w-[250px] space-y-3 text-right sm:block">

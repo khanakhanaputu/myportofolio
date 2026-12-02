@@ -384,17 +384,6 @@ button:disabled,
   background-size: 22px 22px;
 }
 
-/* section number set at display size; large type, so 3:1 on red is enough (white 4.17) */
-.poster-numeral {
-  font-family: var(--font-display);
-  font-size: clamp(4.5rem, 24vw, 6.5rem);
-  font-weight: 500;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  color: var(--poster-ink);
-  font-variant-numeric: tabular-nums;
-}
-
 .poster-note {
   font-size: 13px;
   line-height: 1.4;
