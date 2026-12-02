@@ -18,7 +18,7 @@ Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
 | Hero: two-line red heading; meta text on a red dot field; a red block with the TISS Valley photograph printed over it and "Portofolio" crossing the block edge | The reference's opening composition, built from real material (a site the owner built). The photo uses `mix-blend-mode: luminosity`: gray over the page in both themes, red over the block. The crossing word is two copies, the white one clipped to the block's 55% edge, so the switch is exact at every width. |
 | Section headings in red with pale red bars and a + mark | The reference's "Creative inspiration" treatment. |
 | What I work with as ruled rows: title left, items right | The reference's sub-section pattern. |
-| About poster on a red ground, portrait printed in red | The reference prints photographs in its red; small notes on it are near-black. |
+| About poster on a red ground, portrait in plain black and white | The red ground is the reference's; the owner asked for the face to stay gray rather than printed red. Small notes on red are near-black. |
 | Project numerals 01, 02, 03 at display size | Numerals as composition elements, a Swiss signature. |
 | ZENTIX row set in reverse (ink ground) | Breaks the rhythm of three rows; ZENTIX is the DevOps-only project, the "invisible" side of the work. |
 | About poster: portrait cut-out with notes around it | The owner's reference. Grayscale suits Swiss photography and hides the cut-out's color fringe. |
@@ -31,12 +31,15 @@ Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
 | Lenis smooth scroll on wheel and in-page links | Requested by the owner. Touch scrolling stays native; off for reduced motion. In-page links update the URL and move focus to the target. |
 | Hero lines slide up out of masks, staggered 90 ms | The headline arrives as the first thing you read; supporting copy fades in after it. |
 | Section headings wipe up from a mask | Marks the start of each section. |
-| Wordmark drifts left with scroll | Ties the hero to the act of scrolling. |
-| Project windows rise out of their row | Carries over from the earlier versions. |
+| Selected work scrolls sideways: the panel pins and vertical scroll moves the project cards horizontally, with a red progress rule | Requested by the owner. The section is exactly as tall as the track's travel, so one pixel of scroll moves the cards one pixel. Reduced motion and no-JS get a native swipe strip with snap points; keyboard focus on an off-screen card scrolls it into view. |
 | Timeline rule draws as the list scrolls | Shows progress through the roles. |
 | Hero red block slides in from the left | The block arrives under the photograph, as if it were being printed. |
 | Cursor ring trails the pointer, grows on links, shows "Open" on project shots | Requested by the owner. Mouse and trackpad only; the native cursor stays visible so the pointer affordance is never lost; hidden for reduced motion. |
 | Magnetic primary buttons | A small pull toward the pointer on the two main actions. |
+
+## Scroll sync
+
+Every scroll-linked effect reads one signal (`lib/scroll.ts`). With Lenis running, effects update inside Lenis's scroll callback, in the same frame the page moves; a native `scroll` event would arrive a frame late and make pinned or moving parts trail the page. Scroll-linked transforms have no CSS transition of their own, because Lenis already eases the scroll. A test samples 240 frames of wheel scrolling and checks the gallery is never more than 1px from where it should be.
 
 ## Rules to keep
 

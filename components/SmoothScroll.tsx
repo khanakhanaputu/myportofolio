@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { emitScroll, setLenisSource } from "@/lib/scroll";
 
 /**
  * Smooth wheel scrolling with Lenis. Touch scrolling stays native (Lenis leaves it alone
@@ -13,6 +14,9 @@ export default function SmoothScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({ autoRaf: true, lerp: 0.1, smoothWheel: true });
+    // scroll-linked effects update in the same frame Lenis moves the page
+    setLenisSource(true);
+    lenis.on("scroll", emitScroll);
 
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -33,6 +37,7 @@ export default function SmoothScroll() {
     document.addEventListener("click", onClick);
     return () => {
       document.removeEventListener("click", onClick);
+      setLenisSource(false);
       lenis.destroy();
     };
   }, []);

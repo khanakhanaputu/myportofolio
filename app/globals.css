@@ -376,15 +376,9 @@ button:disabled,
   color: var(--hero-sub);
 }
 
-/* black and white portrait printed onto the red ground, like the reference's photos */
+/* the portrait stays plain black and white on the red ground (owner's call: no red face) */
 .portrait {
-  filter: grayscale(1) contrast(1.1);
-  mix-blend-mode: multiply;
-}
-
-/* on the lighter dark-theme red, luminosity prints it without crushing the shadows */
-[data-theme="dark"] .portrait {
-  mix-blend-mode: luminosity;
+  filter: grayscale(1) contrast(1.08);
 }
 
 /* ---------------------------------------------------------------------------
@@ -481,9 +475,10 @@ button:disabled,
   --p: 0;
 }
 
+/* no CSS transition on scroll-linked transforms: Lenis already smooths the scroll,
+   and a second easing layer makes them trail the page */
 .rise > * {
   transform: translate3d(0, calc((0.5 - var(--p)) * 80px), 0);
-  transition: transform 120ms linear;
 }
 
 /* the timeline rule draws itself as the list scrolls through the viewport */
@@ -494,7 +489,61 @@ button:disabled,
 .timeline-line {
   transform-origin: top;
   transform: scaleY(clamp(0, (var(--p) - 0.12) * 1.9, 1));
-  transition: transform 120ms linear;
+}
+
+/* ---------------------------------------------------------------------------
+   Horizontal scroll gallery (Selected work).
+   native: before JS and for reduced motion, a swipeable strip with snap points.
+   pin:    the panel sticks to the viewport and vertical scroll moves the track sideways.
+--------------------------------------------------------------------------- */
+
+.hscroll-track {
+  display: flex;
+  gap: 1.5rem;
+  padding-inline: max(1rem, calc((100vw - 1100px) / 2 + 1.5rem));
+}
+
+.hscroll-card {
+  flex: 0 0 auto;
+  width: min(86vw, 1000px);
+}
+
+.hscroll[data-mode="native"] .hscroll-track {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(1rem, calc((100vw - 1100px) / 2 + 1.5rem));
+  padding-bottom: 1.5rem;
+}
+
+.hscroll[data-mode="native"] .hscroll-card {
+  scroll-snap-align: start;
+}
+
+.hscroll[data-mode="native"] .hscroll-progress {
+  display: none;
+}
+
+.hscroll[data-mode="pin"] .hscroll-panel {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  padding-top: 52px;
+  overflow: hidden;
+}
+
+.hscroll[data-mode="pin"] .hscroll-track {
+  will-change: transform;
+}
+
+.hscroll-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
 }
 
 /* ---------------------------------------------------------------------------

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { subscribeScroll } from "@/lib/scroll";
 
 type Props = {
   children: ReactNode;
@@ -15,9 +16,9 @@ type Props = {
 };
 
 /**
- * Writes scroll progress to a `--p` CSS variable on its own element, once per
- * frame, without re-rendering React. CSS turns --p into transforms, so the
- * motion is tied 1:1 to the scroll position and is always interruptible.
+ * Writes scroll progress to a `--p` CSS variable on its own element, without
+ * re-rendering React. Updated synchronously from the shared scroll signal, so the
+ * motion lands in the same frame as the scroll itself.
  */
 export default function ScrollProgress({
   children,
@@ -33,11 +34,9 @@ export default function ScrollProgress({
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let frame = 0;
     let inView = mode === "page";
 
     const update = () => {
-      frame = 0;
       const vh = window.innerHeight;
       let p: number;
       if (mode === "page") {
@@ -50,7 +49,7 @@ export default function ScrollProgress({
     };
 
     const onScroll = () => {
-      if (inView && !frame) frame = requestAnimationFrame(update);
+      if (inView) update();
     };
 
     const observer =
@@ -63,12 +62,11 @@ export default function ScrollProgress({
     observer?.observe(el);
 
     update();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const unsubscribe = subscribeScroll(onScroll);
     window.addEventListener("resize", onScroll);
     return () => {
-      cancelAnimationFrame(frame);
       observer?.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      unsubscribe();
       window.removeEventListener("resize", onScroll);
     };
   }, [mode, distance]);
