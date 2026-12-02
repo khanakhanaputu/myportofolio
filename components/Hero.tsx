@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Magnetic from "./Magnetic";
-import ScrollProgress from "./ScrollProgress";
+import Reveal from "./Reveal";
 import { PrimaryButton } from "./ui";
-import { hero, profile } from "@/lib/content";
+import { hero, profile, projects } from "@/lib/content";
 
 const meta = [
   profile.fullName,
@@ -11,57 +12,73 @@ const meta = [
 ];
 
 export default function Hero() {
-  const last = hero.headline.length - 1;
+  const shot = projects[0];
+  // two lines, as the reference sets its title: "I build the parts / you don't see."
+  const lines = [hero.headline.slice(0, -1).join(" "), hero.headline[hero.headline.length - 1]];
 
   return (
-    <section id="top" className="hero relative overflow-hidden pt-24 sm:pt-28">
+    <section id="top" className="hero pt-24 pb-section sm:pt-28">
       <div className="mx-auto max-w-[1100px] px-4 sm:px-6">
-        <ul
-          className="fade-in grid grid-cols-2 gap-x-6 gap-y-2 border-t border-rule pt-4 text-[13px] text-secondary md:grid-cols-4"
-          style={{ ["--delay" as string]: "0ms" }}
-        >
-          {meta.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-
-        <h1 className="hero-title mt-14 sm:mt-20">
-          {hero.headline.map((line, i) => (
-            <span key={line} className="line">
-              <span className={i === last ? "quiet" : undefined} style={{ ["--i" as string]: i }}>
-                {line}
+        <div className="grid gap-10 lg:grid-cols-12">
+          <h1 className="hero-title lg:col-span-9">
+            {lines.map((line, i) => (
+              <span key={line} className="line">
+                <span style={{ ["--i" as string]: i }}>{line}</span>
               </span>
-            </span>
-          ))}
-        </h1>
+            ))}
+          </h1>
 
-        <div
-          className="fade-in mt-12 grid gap-8 border-t border-rule pt-6 lg:grid-cols-12"
-          style={{ ["--delay" as string]: "550ms" }}
-        >
-          <p className="max-w-[440px] text-[17px] leading-relaxed text-secondary lg:col-span-6 lg:text-[18px]">
-            {hero.subline}
-          </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 lg:col-span-6 lg:justify-end">
-            <Magnetic>
-              <PrimaryButton href="#work">View my work</PrimaryButton>
-            </Magnetic>
-            <a
-              href={`mailto:${profile.email}`}
-              className="inline-flex min-h-11 items-center text-[15px] font-medium underline decoration-1 underline-offset-4 hover:decoration-accent hover:decoration-2"
+          {/* small text block set on a field of red dots */}
+          <div className="fade-in relative min-h-[150px] lg:col-span-3" style={{ ["--delay" as string]: "300ms" }}>
+            <div aria-hidden="true" className="dots absolute inset-0 -right-4" />
+            <ul className="relative ml-auto w-fit max-w-[230px] bg-bg py-2 pl-3 text-[13px] leading-snug lg:mt-10">
+              {meta.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:items-end">
+          {/* red block, a black-and-white photograph printed over it, and a word across the edge */}
+          <Reveal className="relative h-[clamp(240px,34vw,440px)] lg:col-span-9">
+            <div aria-hidden="true" className="block-in absolute inset-y-0 left-0 w-[55%] bg-accent" />
+            <Image
+              src={shot.image}
+              alt={`${shot.title}, a site I built the frontend for`}
+              sizes="(max-width: 1024px) 60vw, 520px"
+              className="duo absolute inset-y-0 right-0 h-full w-[62%] object-cover object-right"
+            />
+            {/* both copies span the full box, so the white copy's clip lines up with the block's 55% edge */}
+            <p aria-hidden="true" className="cross-word absolute inset-x-0 bottom-[6%] pl-[4%] text-accent">
+              Portofolio
+            </p>
+            <p
+              aria-hidden="true"
+              className="cross-word absolute inset-x-0 bottom-[6%] pl-[4%] text-white"
+              style={{ clipPath: "inset(0 45% 0 0)" }}
             >
-              {profile.email}
-            </a>
+              Portofolio
+            </p>
+          </Reveal>
+
+          <div className="fade-in lg:col-span-3 lg:pb-2" style={{ ["--delay" as string]: "550ms" }}>
+            <p className="text-[17px] leading-relaxed text-secondary">{hero.subline}</p>
+            <div className="mt-6 flex flex-col items-start gap-2">
+              <Magnetic>
+                <PrimaryButton href="#work">View my work</PrimaryButton>
+              </Magnetic>
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex min-h-11 items-center text-[15px] font-medium underline decoration-1 underline-offset-4 hover:decoration-accent hover:decoration-2"
+              >
+                {profile.email}
+              </a>
+            </div>
+            <p className="mt-6 text-[12px] text-secondary">Photo: {shot.site}</p>
           </div>
         </div>
       </div>
-
-      {/* giant red wordmark, cropped by the section edge, drifting left as the page scrolls */}
-      <ScrollProgress mode="page" className="wordmark-track mt-16 sm:mt-24">
-        <p aria-hidden="true" className="wordmark -mb-[1.6vw] pl-[1.5vw] select-none">
-          PORTOFOLIO
-        </p>
-      </ScrollProgress>
     </section>
   );
 }

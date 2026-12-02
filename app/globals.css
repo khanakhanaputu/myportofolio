@@ -12,22 +12,25 @@
   --bg: #ffffff;
   --bg-secondary: #f4f4f4;
   --card: #ffffff;
-  --text-primary: #0a0a0a; /* 19.80 on #fff */
+  --text-primary: #131313; /* 18.58 on #fff */
   --text-secondary: #555555; /* 7.46 on #fff, 6.78 on #f4f4f4 */
   --text-tertiary: #555555;
   --border: #d9d9d9;
-  --rule: #0a0a0a;
-  --accent: #e4002b; /* Swiss red. Large type and fills only: white on it 4.85 */
-  --accent-hover: #c40025; /* white on it 6.22 */
+  --rule: #131313;
+  /* reference red. 4.17 on white: large type (24px+), blocks, dots and rules only */
+  --accent: #ef2936;
+  --accent-hover: #d81f2c; /* white on it 5.06 */
   --on-accent: #ffffff;
-  --ink-button: #0a0a0a;
+  --on-block: #0d0d0d; /* small text on a red block: 4.67 */
+  --accent-wash: rgba(239, 41, 54, 0.28);
+  --ink-button: #131313;
   --on-ink-button: #ffffff;
   --link: #0a0a0a; /* links are ink, always underlined, red on hover */
   --nav-bg: rgba(255, 255, 255, 0.82);
   --nav-shadow: none;
   --image-shadow: none;
   --browser-bar: #ececec;
-  --browser-edge: #0a0a0a;
+  --browser-edge: #131313;
   --browser-url: #dcdcdc;
   --browser-url-text: #2a2a2a;
 }
@@ -41,9 +44,11 @@
   --text-tertiary: #a6a6a6;
   --border: #2e2e2e;
   --rule: #f2f2f2;
-  --accent: #ff4d5e; /* 6.10 on #0a0a0a; dark text on it 6.10 */
-  --accent-hover: #ff7380;
-  --on-accent: #0a0a0a;
+  --accent: #ff5a66; /* 6.39 on #0d0d0d */
+  --accent-hover: #ff7c86;
+  --on-accent: #0d0d0d;
+  --on-block: #0d0d0d; /* 6.39 */
+  --accent-wash: rgba(255, 90, 102, 0.25);
   --ink-button: #f2f2f2;
   --on-ink-button: #0a0a0a;
   --link: #f2f2f2;
@@ -68,11 +73,12 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
+  --color-on-block: var(--on-block);
   --color-ink: var(--ink-button);
   --color-on-ink: var(--on-ink-button);
   --color-link: var(--link);
 
-  /* one family, as Swiss asks: Inter Tight, falling back to Helvetica Neue / Arial */
+  /* one family, as Swiss asks: Inter Tight (closest open match to the reference's Neue Montreal) */
   --font-sans: var(--font-grotesk), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-display: var(--font-grotesk), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
@@ -169,24 +175,24 @@ button:disabled,
 .type-hero {
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 8vw, 6.5rem);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .type-section {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5.2vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  font-size: clamp(2.5rem, 6.6vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
 .type-project {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
   line-height: 1;
 }
 
@@ -200,52 +206,43 @@ button:disabled,
 /* oversized numerals as composition: project indexes */
 .numeral {
   font-family: var(--font-display);
-  font-size: clamp(5rem, 13vw, 11rem);
-  font-weight: 700;
+  font-size: clamp(5rem, 12vw, 10rem);
+  font-weight: 500;
   line-height: 0.8;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
 }
 
 /* ---------------------------------------------------------------------------
-   Hero
-   quiet line: #767676 on #fff 4.54, #8c8c8c on #0a0a0a 6.0 (display size needs 3.0)
+   Hero, after the reference (swiss-design.fun): red display heading, a red dot
+   field with a small text block on it, and a red block over a black-and-white
+   photograph with a word running across the block's edge.
 --------------------------------------------------------------------------- */
 
 .hero {
-  --hero-ink: var(--text-primary);
-  --hero-quiet: #767676;
-  --hero-sub: var(--text-secondary);
-  color: var(--hero-ink);
-}
-
-[data-theme="dark"] .hero {
-  --hero-quiet: #8c8c8c;
+  color: var(--text-primary);
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 7.2vw, 6.5rem);
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
+  font-size: clamp(2.75rem, 6.3vw, 6.25rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--accent);
 }
 
 /* each line is a mask; the text inside slides up into it on load */
 .hero-title .line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  padding-bottom: 0.08em;
 }
 
 .hero-title .line > span {
   display: block;
   animation: line-in 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(120ms + var(--i, 0) * 90ms);
-}
-
-.hero-title .quiet {
-  color: var(--hero-quiet);
 }
 
 @keyframes line-in {
@@ -272,39 +269,104 @@ button:disabled,
   }
 }
 
-/* giant red wordmark, cropped by the hero's bottom edge, drifts left as you scroll */
-.wordmark-track {
-  --p: 0;
+/* field of small red dots (the reference's Red_dots motif) */
+.dots {
+  background-image: radial-gradient(circle, var(--accent) 1.4px, transparent 1.8px);
+  background-size: 42px 42px;
+  background-position: 0 0;
 }
 
-.wordmark {
+/*
+ * Black-and-white photo printed in red where it overlaps the block.
+ * luminosity keeps the photo's light and takes the backdrop's color: gray over the
+ * page in either theme, red over the block. Lifted so a night photo reads as light stock.
+ */
+.duo {
+  filter: brightness(1.6) contrast(0.9);
+  mix-blend-mode: luminosity;
+}
+
+/* the word that crosses the block edge: one copy in red, one in white clipped to the block */
+.cross-word {
   font-family: var(--font-display);
-  font-size: 17vw;
-  font-weight: 700;
-  line-height: 0.74;
-  letter-spacing: -0.06em;
-  color: var(--accent);
+  font-size: clamp(3rem, 10.5vw, 9.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
   white-space: nowrap;
-  transform: translate3d(calc(var(--p) * -14%), 0, 0);
-  transition: transform 120ms linear;
+}
+
+/* ---------------------------------------------------------------------------
+   Section headings: red, with the reference's pale red bars behind and a + mark
+--------------------------------------------------------------------------- */
+
+.heading-red {
+  color: var(--accent);
+}
+
+.bars {
+  position: relative;
+  isolation: isolate;
+}
+
+.bars::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -0.05em;
+  bottom: -0.05em;
+  left: 0.25em;
+  width: min(100%, 4.4em);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-wash) 0 0.62em,
+    transparent 0.62em 1.15em
+  );
+}
+
+.bars::after {
+  content: "+";
+  position: absolute;
+  top: -0.35em;
+  left: calc(min(100%, 4.4em) + 0.5em);
+  font-size: 0.32em;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+/* red blocks slide in from the left when their section arrives */
+.block-in {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+[data-visible="true"] .block-in,
+.block-in[data-visible="true"] {
+  transform: none;
 }
 
 /* ---------------------------------------------------------------------------
    About poster
 --------------------------------------------------------------------------- */
 
+/* red ground, as the reference's poster blocks; small text on it is near-black (4.67) */
 .poster {
-  --poster-ink: var(--text-primary);
-  --hero-sub: var(--text-secondary);
-  background: var(--bg-secondary);
+  --poster-ink: #ffffff; /* large type only on red: 4.17 */
+  --hero-sub: var(--on-block);
+  background: var(--accent);
+}
+
+[data-theme="dark"] .poster {
+  --poster-ink: #0d0d0d;
 }
 
 .poster-title {
   font-family: var(--font-display);
   font-size: clamp(2rem, 5.4vw, 4.75rem);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   color: var(--poster-ink);
 }
 
@@ -314,9 +376,15 @@ button:disabled,
   color: var(--hero-sub);
 }
 
-/* black and white portrait: Swiss photography, and it hides the cut-out's color fringe */
+/* black and white portrait printed onto the red ground, like the reference's photos */
 .portrait {
-  filter: grayscale(1) contrast(1.08);
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
+}
+
+/* on the lighter dark-theme red, luminosity prints it without crushing the shadows */
+[data-theme="dark"] .portrait {
+  mix-blend-mode: luminosity;
 }
 
 /* ---------------------------------------------------------------------------
@@ -455,7 +523,8 @@ button:disabled,
 
 .reveal.reveal-clip[data-visible="true"] {
   transform: none;
-  clip-path: inset(0 0 -0.2em 0);
+  /* opened wide enough to show the bars and the + mark around red headings */
+  clip-path: inset(-0.6em -2em -0.3em -1em);
 }
 
 /* Press feedback on pointer-down, instant */
@@ -543,7 +612,7 @@ button:disabled,
   }
 
   .rise > *,
-  .wordmark {
+  .block-in {
     transform: none;
   }
 

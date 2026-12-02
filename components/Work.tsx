@@ -8,7 +8,7 @@ export default function Work() {
   return (
     <section id="work" className="mx-auto max-w-[1100px] px-4 pb-section sm:px-6 md:pb-section-lg">
       <div className="flex flex-col gap-4 border-b border-rule pb-6 md:flex-row md:items-end md:justify-between">
-        <Reveal as="h2" className="reveal-clip type-section">
+        <Reveal as="h2" className="reveal-clip type-section heading-red bars">
           Selected work
         </Reveal>
         <p className="max-w-xs text-[15px] text-secondary md:text-right">

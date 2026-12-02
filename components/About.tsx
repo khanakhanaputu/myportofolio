@@ -56,24 +56,14 @@ export default function About() {
         </div>
 
         <Reveal className="mt-20 md:mt-28">
-          <h3 className="text-[28px] font-semibold tracking-[-0.03em]">What I work with</h3>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {about.skills
-              .filter((g) => g.primary)
-              .map((group) => (
-                <div key={group.label} className="rounded-card bg-card p-7 sm:p-9">
-                  <SkillList group={group} />
-                </div>
-              ))}
-          </div>
-          <div className="mt-10 grid gap-10 border-t border-line pt-10 md:grid-cols-2">
-            {about.skills
-              .filter((g) => !g.primary)
-              .map((group) => (
-                <div key={group.label}>
-                  <SkillList group={group} />
-                </div>
-              ))}
+          <h3 className="type-section heading-red">What I work with</h3>
+          {/* one ruled row per group, as the reference's sub-sections: title left, content right */}
+          <div className="mt-10">
+            {about.skills.map((group) => (
+              <div key={group.label} className="grid gap-4 border-t border-rule py-7 md:grid-cols-12 md:gap-8">
+                <SkillList group={group} />
+              </div>
+            ))}
           </div>
         </Reveal>
       </div>
@@ -84,10 +74,8 @@ export default function About() {
 function SkillList({ group }: { group: SkillGroup }) {
   return (
     <>
-      <h4 className={group.primary ? "text-[24px] font-semibold tracking-[-0.025em]" : "text-[19px] font-semibold tracking-[-0.02em]"}>
-        {group.label}
-      </h4>
-      <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-3">
+      <h4 className="text-[24px] font-medium tracking-[-0.02em] md:col-span-4">{group.label}</h4>
+      <ul className="flex flex-wrap gap-x-5 gap-y-3 md:col-span-8 md:pt-1.5">
         {group.items.map((item) => (
           <li key={item} className="inline-flex items-center gap-2 text-[15px] text-secondary">
             {logos[item] && (
