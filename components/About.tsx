@@ -6,31 +6,52 @@ export default function About() {
   return (
     <section className="bg-surface transition-colors duration-500">
       <div id="about" className="mx-auto max-w-[1100px] px-4 py-section sm:px-6 md:py-section-lg">
-        {/* Poster: the cut-out stands at the bottom centre, the headline sits top left,
-            short notes sit around it, as in the owner's reference. */}
+        {/* Poster: headline top left, cut-out portrait standing at the bottom, short notes and
+            a dot field around it, as in the owner's reference. On phones the notes stack in the
+            left column beside the portrait and the section number anchors the corner. */}
         <div className="poster relative overflow-hidden rounded-tile">
-          <div className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/10]">
+          {/* phones: a fixed height (an aspect ratio plus a min-height would widen the box past the poster) */}
+          <div className="relative h-[560px] sm:aspect-[4/3] sm:h-auto lg:aspect-[16/10]">
+            <div
+              aria-hidden="true"
+              className="poster-dots absolute top-[40%] right-0 h-[42%] w-[58%] sm:top-[16%] sm:right-[3%] sm:h-[52%] sm:w-[38%]"
+            />
+
             <Image
               src="/khana.png"
               alt={profile.fullName}
               width={1086}
               height={1448}
-              sizes="(max-width: 640px) 90vw, 520px"
-              className="portrait absolute bottom-0 left-1/2 h-[68%] w-auto max-w-none -translate-x-1/2 sm:left-[66%] sm:h-[90%]"
+              sizes="(max-width: 640px) 70vw, 520px"
+              className="portrait absolute -right-[8%] bottom-0 h-[min(300px,84vw)] w-auto max-w-none sm:right-auto sm:left-[66%] sm:h-[90%] sm:-translate-x-1/2"
             />
 
-            <p className="poster-note absolute top-6 left-6 sm:top-8 sm:left-10">
-              <span className="block font-display text-[15px] font-extrabold tracking-[-0.01em]">
-                {profile.name}
-              </span>
-              {about.poster.label}
-            </p>
+            <div className="poster-note absolute top-6 right-6 left-6 flex items-start justify-between border-b border-current/25 pb-3 sm:top-8 sm:right-auto sm:left-10 sm:block sm:border-0 sm:pb-0">
+              <p>
+                <span className="block font-display text-[15px] font-extrabold tracking-[-0.01em]">
+                  {profile.name}
+                </span>
+                {about.poster.label}
+              </p>
+              <p className="text-right sm:hidden">{profile.location}</p>
+            </div>
 
-            <h2 className="poster-title absolute top-20 left-6 z-10 max-w-[88%] sm:top-24 sm:left-10 sm:max-w-[44%]">
+            <h2 className="poster-title absolute top-24 left-6 z-10 max-w-[88%] sm:top-24 sm:left-10 sm:max-w-[44%]">
               {about.headline}
             </h2>
 
-            {/* both right-hand notes sit top right, clear of the portrait */}
+            {/* phones: the three notes stacked in the left column, beside the portrait */}
+            <ul className="poster-note absolute bottom-[128px] left-6 z-10 w-[40%] space-y-2.5 text-[12px] sm:hidden">
+              <li>{about.poster.role}</li>
+              <li>{about.poster.topRight}</li>
+              <li>{about.poster.bottomLeft}</li>
+            </ul>
+            {/* the About section's number, as in the nav */}
+            <p aria-hidden="true" className="poster-numeral absolute bottom-3 left-5 sm:hidden">
+              02
+            </p>
+
+            {/* larger screens: notes top right and bottom left, clear of the portrait */}
             <div className="poster-note absolute top-8 right-10 hidden max-w-[250px] space-y-3 text-right sm:block">
               <p>{about.poster.topRight}</p>
               <p>{about.poster.role}</p>
@@ -38,14 +59,8 @@ export default function About() {
             <p className="poster-note absolute bottom-10 left-10 hidden max-w-[170px] sm:block">
               {about.poster.bottomLeft}
             </p>
-
           </div>
         </div>
-
-        {/* the notes hidden on phones are repeated here, so nothing is lost */}
-        <p className="mt-8 text-[15px] text-secondary sm:hidden">
-          {about.poster.role} {about.poster.topRight}
-        </p>
 
         <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-2 md:gap-12">
           {about.body.map((paragraph, i) => (
