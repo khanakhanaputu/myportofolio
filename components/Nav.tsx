@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 import { profile } from "@/lib/content";
 
@@ -8,20 +8,26 @@ const links = [
   { href: "#work", label: "Work" },
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
 ];
 
-export default function Nav() {
-  const [active, setActive] = useState<string>("");
+const contact = { href: "#contact", label: "Contact" };
+const sections = [...links, contact];
 
+export default function Nav() {
+  const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // highlight the section closest to the top of the viewport
   useEffect(() => {
-    const sections = links
+    const targets = sections
       .map((l) => document.querySelector<HTMLElement>(l.href))
       .filter((el): el is HTMLElement => el !== null);
 
     const observer = new IntersectionObserver(
       (entries) => {
-        // the section closest to the top of the viewport wins
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
@@ -30,32 +36,130 @@ export default function Nav() {
       { rootMargin: "-40% 0px -55% 0px" },
     );
 
-    sections.forEach((s) => observer.observe(s));
+    targets.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:top-5">
-      <nav
-        aria-label="Primary"
-        className="pointer-events-auto mx-auto flex h-14 max-w-[1100px] items-center justify-between gap-4 rounded-pill border border-line/60 pr-2 pl-5 backdrop-blur-[20px] sm:pl-6"
-        style={{ background: "var(--nav-bg)", boxShadow: "var(--nav-shadow)" }}
-      >
-        <a
-          href="#top"
-          className="text-[15px] font-semibold tracking-[-0.02em] text-primary transition-opacity duration-300 hover:opacity-60"
-        >
-          {profile.shortName}
-        </a>
+  // the bar is clear over the hero and turns to glass once content scrolls under it
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-        <ul className="hidden items-center gap-1 sm:flex">
-          {links.map((link) => (
+  // mobile menu: Escape and a tap on the dimmed page both close it
+  useEffect(() => {
+    if (!open) return;
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onPointer = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (!panelRef.current?.contains(target) && !toggleRef.current?.contains(target)) setOpen(false);
+    };
+
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  const solid = scrolled || open;
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div
+        className={`border-b transition-[background-color,border-color] duration-300 ${
+          solid ? "glass border-line/70" : "border-transparent bg-transparent"
+        }`}
+      >
+        <nav
+          aria-label="Primary"
+          className="mx-auto flex h-13 max-w-[1100px] items-center justify-between gap-6 px-4 sm:px-6"
+        >
+          <a
+            href="#top"
+            className="inline-flex min-h-11 items-center font-display text-[17px] font-extrabold tracking-[-0.02em] text-primary"
+          >
+            {profile.name}
+          </a>
+
+          <div className="flex items-center gap-1">
+            <ul className="hidden items-center sm:flex">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    aria-current={active === link.href ? "true" : undefined}
+                    className={`inline-flex min-h-11 items-center px-3.5 text-[14px] transition-colors duration-200 hover:text-primary ${
+                      active === link.href ? "font-semibold text-primary" : "text-primary"
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              <li className="ml-2">
+                {/* small pill to fit the bar; the link around it keeps a 44px tap area */}
+                <a
+                  href={contact.href}
+                  aria-current={active === contact.href ? "true" : undefined}
+                  className="pressable group inline-flex min-h-11 items-center"
+                >
+                  <span className="rounded-pill bg-accent px-4 py-1.5 text-[13px] font-medium text-on-accent transition-colors duration-300 group-hover:bg-accent-hover">
+                    {contact.label}
+                  </span>
+                </a>
+              </li>
+            </ul>
+
+            <ThemeToggle />
+
+            <button
+              ref={toggleRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((o) => !o)}
+              className="pressable grid size-11 place-items-center rounded-pill text-primary hover:bg-surface sm:hidden"
+            >
+              <MenuIcon open={open} />
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      {/* dims the page so the open menu is the only thing in focus */}
+      <div
+        aria-hidden="true"
+        className={`fixed inset-0 top-13 -z-10 bg-black/30 transition-opacity duration-300 sm:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      <div
+        ref={panelRef}
+        id="mobile-menu"
+        hidden={!open}
+        className="border-b border-line/70 bg-bg px-4 pt-2 pb-6 sm:hidden"
+      >
+        <ul>
+          {sections.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
+                onClick={() => setOpen(false)}
                 aria-current={active === link.href ? "true" : undefined}
-                className={`rounded-pill px-3 py-1.5 text-[13px] transition-colors duration-300 hover:text-primary ${
-                  active === link.href ? "text-accent" : "text-secondary"
+                className={`flex min-h-14 items-center text-[28px] font-semibold tracking-[-0.03em] ${
+                  active === link.href ? "text-primary underline decoration-2 underline-offset-8" : "text-primary"
                 }`}
               >
                 {link.label}
@@ -63,17 +167,29 @@ export default function Nav() {
             </li>
           ))}
         </ul>
-
-        <div className="flex items-center gap-2">
-          <a
-            href="#contact"
-            className="rounded-pill bg-accent px-4 py-2 text-[13px] font-medium text-white transition-colors duration-300 hover:bg-accent-hover sm:hidden"
-          >
-            Contact
-          </a>
-          <ThemeToggle />
-        </div>
-      </nav>
+      </div>
     </header>
+  );
+}
+
+/** Two lines that cross into an X: the same shape opens and closes the menu. */
+function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path
+        d={open ? "M4 4l10 10" : "M2.5 6.5h13"}
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        className="transition-all duration-200"
+      />
+      <path
+        d={open ? "M4 14L14 4" : "M2.5 11.5h13"}
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        className="transition-all duration-200"
+      />
+    </svg>
   );
 }

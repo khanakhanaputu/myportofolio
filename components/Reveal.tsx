@@ -20,12 +20,14 @@ export default function Reveal({ children, delay = 0, className = "", as: Tag = 
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        // also reveal blocks that were skipped past (fast scroll, jump links)
+        if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
           setVisible(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      // threshold 0: blocks taller than the viewport still trigger
+      { threshold: [0, 0.01], rootMargin: "0px 0px -10% 0px" },
     );
 
     observer.observe(el);

@@ -7,8 +7,8 @@ type Theme = "light" | "dark";
 const THEME_EVENT = "themechange";
 
 /**
- * The <html data-theme> attribute — written before hydration by the inline
- * script in layout.tsx — is the source of truth, so React reads it instead of
+ * The <html data-theme> attribute, written before hydration by the inline
+ * script in layout.tsx, is the source of truth, so React reads it instead of
  * keeping a second copy that could disagree with it.
  */
 function subscribe(onChange: () => void) {
@@ -31,7 +31,7 @@ export default function ThemeToggle() {
     try {
       localStorage.setItem("theme", next);
     } catch {
-      // private mode / blocked storage — the toggle still works for this visit
+      // private mode / blocked storage: the toggle still works for this visit
     }
     window.dispatchEvent(new Event(THEME_EVENT));
   }
@@ -41,7 +41,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className="grid size-8 place-items-center rounded-pill border border-line/70 text-primary transition-colors duration-300 hover:border-accent hover:text-accent"
+      className="pressable grid size-11 place-items-center rounded-pill text-primary hover:bg-surface hover:text-link"
     >
       {theme === "dark" ? <SunIcon /> : <MoonIcon />}
     </button>

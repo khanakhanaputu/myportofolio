@@ -1,79 +1,61 @@
 import type { ReactNode } from "react";
 
-/** #0071E3 pill. The one loud element on the page — use it sparingly. */
+/** Ink pill: the one filled button per view. */
 export function PrimaryButton({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
       href={href}
-      className="group inline-flex items-center gap-2 rounded-pill bg-accent px-7 py-3.5 text-[15px] font-medium text-white transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-accent-hover"
-    >
-      {children}
-      <Arrow />
-    </a>
-  );
-}
-
-export function SecondaryButton({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      className="inline-flex items-center gap-2 rounded-pill border border-line px-7 py-3.5 text-[15px] font-medium text-primary transition-[border-color,transform,color] duration-300 hover:-translate-y-px hover:border-accent hover:text-accent"
+      className="pressable inline-flex min-h-12 items-center rounded-pill bg-accent px-7 text-[15px] font-medium text-on-accent hover:bg-accent-hover"
     >
       {children}
     </a>
   );
 }
 
-export function ArrowLink({
+/**
+ * Text link that leaves the site. The arrow is there to say exactly that,
+ * so it is only used on external links.
+ */
+export function ExternalLink({
   href,
   children,
-  external,
+  dark,
+  className = "",
 }: {
   href: string;
   children: ReactNode;
-  external?: boolean;
+  /** on the always-dark tile, use light ink regardless of theme */
+  dark?: boolean;
+  className?: string;
 }) {
   return (
     <a
       href={href}
-      {...(external ? { target: "_blank", rel: "noreferrer noopener" } : null)}
-      className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-accent transition-opacity duration-300 hover:opacity-70"
+      target="_blank"
+      rel="noreferrer noopener"
+      className={`pressable group inline-flex min-h-11 items-center gap-1.5 font-medium underline decoration-1 underline-offset-4 hover:decoration-2 ${
+        dark ? "text-[#e9ece8]" : "text-link"
+      } ${className}`}
     >
       {children}
-      <Arrow />
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+        className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      >
+        <path
+          d="M5 11 11 5M6 5h5v5"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span className="sr-only">(opens in a new tab)</span>
     </a>
   );
 }
 
-function Arrow() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      className="transition-transform duration-300 group-hover:translate-x-0.5"
-    >
-      <path
-        d="M3 8h9.5M9 4.5 12.5 8 9 11.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function TechPill({ children }: { children: ReactNode }) {
-  return (
-    <span className="rounded-pill bg-surface px-3.5 py-1.5 text-[13px] text-secondary">
-      {children}
-    </span>
-  );
-}
-
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="type-eyebrow">{children}</p>;
-}

@@ -1,6 +1,15 @@
-import Reveal from "./Reveal";
+import CopyEmail from "./CopyEmail";
 import { PrimaryButton } from "./ui";
 import { footer, profile } from "@/lib/content";
+
+const links = [
+  { href: "#work", label: "Work" },
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+];
+
+const footerLink =
+  "inline-flex min-h-11 items-center text-secondary transition-colors duration-300 hover:text-primary";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -8,40 +17,63 @@ export default function Footer() {
   return (
     <footer id="contact" className="bg-surface transition-colors duration-500">
       <div className="mx-auto max-w-[1100px] px-4 py-section sm:px-6 md:py-section-lg">
-        <div className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
-          <Reveal as="h2" className="type-section text-balance">
-            {footer.headline[0]}
+        <div className="flex flex-col items-center text-center">
+          <h2 className="type-hero text-balance">
+            {footer.headline}
             <br />
-            {footer.headline[1]}
-            <br />
-            <span className="text-secondary">{footer.sub}</span>
-          </Reveal>
+            {footer.sub}
+          </h2>
 
-          <Reveal delay={120} className="shrink-0">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
             <PrimaryButton href={`mailto:${profile.email}`}>{footer.cta}</PrimaryButton>
-          </Reveal>
+            <CopyEmail email={profile.email} />
+          </div>
         </div>
 
-        <div className="mt-28 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <ul className="flex flex-wrap gap-8">
-            {profile.socials.map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-[15px] text-secondary transition-colors duration-300 hover:text-primary"
-                >
-                  {social.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-28 grid gap-8 border-t border-line pt-10 text-[14px] sm:grid-cols-3">
+          <div>
+            <p className="text-[15px] font-semibold tracking-[-0.02em]">{profile.fullName}</p>
+            <p className="mt-1 text-secondary">
+              {profile.role} · {profile.location}
+            </p>
+          </div>
 
-          <p className="text-[13px] text-tertiary">
-            © {year} {profile.name}
-          </p>
+          <nav aria-label="Footer">
+            <p className="font-semibold text-primary">On this page</p>
+            <ul className="mt-1">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className={footerLink}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <p className="font-semibold text-primary">Elsewhere</p>
+            <ul className="mt-1">
+              {profile.socials.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    {...(social.href.startsWith("http")
+                      ? { target: "_blank", rel: "noreferrer noopener" }
+                      : null)}
+                    className={footerLink}
+                  >
+                    {social.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
+
+        <p className="mt-10 text-[13px] text-tertiary">
+          Copyright © {year} {profile.name}. Built with Next.js.
+        </p>
       </div>
     </footer>
   );

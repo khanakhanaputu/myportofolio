@@ -1,68 +1,80 @@
-import Image from "next/image";
 import Reveal from "./Reveal";
-import { ArrowLink, Eyebrow, TechPill } from "./ui";
+import BrowserFrame from "./BrowserFrame";
+import ScrollProgress from "./ScrollProgress";
+import { ExternalLink } from "./ui";
 import { projects, type Project } from "@/lib/content";
 
 export default function Work() {
   return (
-    <section id="work" className="mx-auto max-w-[1100px] px-4 py-section sm:px-6 md:py-section-lg">
-      <Reveal>
-        <Eyebrow>Work</Eyebrow>
-      </Reveal>
+    <section id="work" className="mx-auto max-w-[1180px] px-4 pb-section sm:px-6 md:pb-section-lg">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <h2 className="type-section">Selected work</h2>
+        <p className="max-w-xs text-[17px] text-secondary md:text-right">
+          {projects.length} live sites, from the frontend to the server they run on.
+        </p>
+      </div>
 
-      <div className="mt-20 space-y-32 md:space-y-40">
-        {projects.map((project) => (
-          <ProjectBlock key={project.index} project={project} />
+      <div className="mt-12 space-y-5 md:mt-16 md:space-y-6">
+        {projects.map((project, i) => (
+          <ProjectTile key={project.index} project={project} dark={i === 1} />
         ))}
       </div>
     </section>
   );
 }
 
-function ProjectBlock({ project }: { project: Project }) {
-  return (
-    <article>
-      <Reveal>
-        <p className="font-mono text-[13px] text-tertiary">
-          {project.index}
-          <span className="mx-2 text-line">·</span>
-          {project.role}
-        </p>
-        <h3 className="type-project mt-5">{project.title}</h3>
-        <p className="type-body mt-5 max-w-xl text-pretty">{project.summary}</p>
-        <ul className="mt-7 flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <li key={tech}>
-              <TechPill>{tech}</TechPill>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+function ProjectTile({ project, dark }: { project: Project; dark: boolean }) {
+  const muted = dark ? "text-[#a3a8a3]" : "text-secondary";
 
-      <Reveal delay={120} className="mt-12">
+  return (
+    <Reveal
+      as="article"
+      className={`overflow-hidden rounded-tile ${dark ? "bg-[#0b0d0b] text-[#e9ece8]" : "bg-surface"}`}
+    >
+      <div className="grid gap-6 px-6 pt-10 sm:px-12 sm:pt-14 md:grid-cols-[1fr_1.1fr] md:gap-16 md:px-16 md:pt-16">
+        <div>
+          <div className="flex items-center gap-3">
+            <span className={`font-mono text-[13px] ${dark ? "text-[#a3a8a3]" : "text-tertiary"}`}>
+              {project.index}
+            </span>
+            <span
+              className={`rounded-pill px-3 py-1 text-[12px] font-semibold ${
+                dark ? "bg-white/10 text-[#e9ece8]" : "bg-card text-link"
+              }`}
+            >
+              {project.role}
+            </span>
+          </div>
+          <h3 className="type-project mt-5">{project.title}</h3>
+        </div>
+
+        <div className="md:pt-9">
+          <p className={`text-[17px] leading-relaxed text-pretty ${muted}`}>{project.summary}</p>
+          <p className={`mt-5 text-[14px] ${muted}`}>{project.stack.join(" · ")}</p>
+          <ExternalLink href={project.href} dark={dark} className="mt-4 text-[17px]">
+            Visit {project.site}
+          </ExternalLink>
+        </div>
+      </div>
+
+      {/* the window is cut by the tile's bottom edge, so it reads as rising out of it */}
+      <ScrollProgress className="rise mt-10 h-[clamp(190px,42vw,470px)] overflow-hidden px-6 sm:px-12 md:mt-14 md:px-16">
         <a
           href={project.href}
           target="_blank"
           rel="noreferrer noopener"
-          aria-label={`Open ${project.site}`}
-          className="group block overflow-hidden rounded-image bg-surface"
-          style={{ boxShadow: "var(--image-shadow)" }}
+          aria-label={`Open ${project.site} in a new tab`}
+          className="block pt-10"
         >
-          <Image
+          <BrowserFrame
             src={project.image}
-            alt={`${project.title} — ${project.site}`}
-            sizes="(max-width: 1100px) 100vw, 1100px"
-            className="w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            alt={`${project.title}: ${project.site}`}
+            site={project.site}
+            sizes="(max-width: 1180px) 92vw, 1050px"
+            className="transition-transform duration-500 ease-out hover:-translate-y-1.5"
           />
         </a>
-      </Reveal>
-
-      <Reveal delay={160} className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <ArrowLink href={project.href} external>
-          Visit site
-        </ArrowLink>
-        <p className="font-mono text-[13px] text-tertiary">{project.site}</p>
-      </Reveal>
-    </article>
+      </ScrollProgress>
+    </Reveal>
   );
 }

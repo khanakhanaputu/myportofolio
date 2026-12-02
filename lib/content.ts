@@ -1,6 +1,6 @@
 /**
  * Single source of truth for everything written on the page.
- * Mirrors Putu_Khana_Resume.docx — update both together.
+ * Mirrors Putu_Khana_Resume.docx: update both together.
  */
 
 import type { StaticImageData } from "next/image";
@@ -14,38 +14,43 @@ export const profile = {
   shortName: "Khana",
   role: "DevOps & Fullstack Developer",
   location: "Gianyar, Bali",
-  available: true,
   email: "putukhana29@gmail.com",
   socials: [
     { label: "LinkedIn", href: "https://linkedin.com/in/putu-khana" },
-    // TODO: ganti dengan username GitHub-mu — resume belum mencantumkannya.
-    { label: "GitHub", href: "https://github.com/" },
+    // TODO: add { label: "GitHub", href: "https://github.com/<username>" } once the username is known.
     { label: "Email", href: "mailto:putukhana29@gmail.com" },
   ],
 };
 
 export const hero = {
-  status: "Available for work",
-  headline: ["I build the parts", "you don't see."],
+  headline: ["I build", "the parts", "you don’t see."],
   subline:
-    "Putu Khana — backend and DevOps engineer. I write the APIs, then set up the Linux servers they run on.",
-  /** the quiet row at the bottom of the hero */
-  meta: [
-    { label: "Currently", value: "DevOps Engineer at kala.surf and zentix.id" },
-    { label: "Working in", value: "Laravel · Go · Linux · Nginx · React" },
-    { label: "Based in", value: "Gianyar, Bali — open to remote" },
-  ],
+    "Putu Khana, backend and DevOps engineer. I write the APIs, then set up the Linux servers they run on.",
+};
+
+/** the strip under the hero: three facts, all from the resume */
+export const glance = {
+  currently: {
+    label: "Currently",
+    text: "DevOps Engineer at",
+    sites: [
+      { label: "kala.surf", href: "https://booking.kala.surf/" },
+      { label: "zentix.id", href: "https://zentix.id/" },
+    ],
+  },
+  since: { label: "Building for the web", value: "Since 2022" },
+  time: { label: "Local time in Bali", note: "WITA. Available for remote work." },
 };
 
 export type Project = {
   index: string;
   title: string;
-  /** what I did on it — Frontend / DevOps / Fullstack */
+  /** what I did on it: Frontend, DevOps or Fullstack */
   role: string;
   site: string;
   summary: string;
   stack: string[];
-  /** static import — Next reads the real dimensions from the file */
+  /** static import, so Next reads the real dimensions from the file */
   image: StaticImageData;
   href: string;
 };
@@ -68,7 +73,7 @@ export const projects: Project[] = [
     role: "DevOps",
     site: "zentix.id",
     summary:
-      "An event ticketing platform. I run the production side of it — provisioning the Linux servers, routing frontend and backend traffic through Nginx, handling TLS, and watching the logs on the days a sale goes live.",
+      "An event ticketing platform. I run the production side of it: provisioning the Linux servers, routing frontend and backend traffic through Nginx, handling TLS, and watching the logs on the days a sale goes live.",
     stack: ["Linux", "Nginx", "SSL/TLS", "Monitoring"],
     image: zentix,
     href: "https://zentix.id/",
@@ -86,34 +91,66 @@ export const projects: Project[] = [
   },
 ];
 
+/** logos in /public/logos, keyed by the skill name they belong to */
+export const logos: Record<string, string> = {
+  Laravel: "/logos/laravel.svg",
+  PHP: "/logos/php.svg",
+  Go: "/logos/golang.svg",
+  "Node.js": "/logos/nodejs.svg",
+  PostgreSQL: "/logos/postgresql.svg",
+  MySQL: "/logos/mysql-wordmark.svg",
+  React: "/logos/react.svg",
+  "Next.js": "/logos/nextjs-dark.svg",
+  "Tailwind CSS": "/logos/tailwindcss.svg",
+  JavaScript: "/logos/javascript.svg",
+  Bootstrap: "/logos/bootstrap.svg",
+  Figma: "/logos/figma.svg",
+  Postman: "/logos/postman.svg",
+  Python: "/logos/python.svg",
+};
+
+export type SkillGroup = {
+  label: string;
+  /** primary groups get the large cards: they are the core of the work */
+  primary: boolean;
+  items: string[];
+};
+
 export const about = {
-  headline: ["I enjoy building software", "that stays up."],
+  headline: "I enjoy building software that stays up.",
+  /** short notes set in the corners of the About poster, all from the resume */
+  poster: {
+    label: "About",
+    topRight: "Mentor to the backend division at INSTIKI Developer Club.",
+    bottomLeft: "Informatics Engineering at INSTIKI, 2024 to now.",
+    role: "DevOps & Fullstack Developer, Gianyar, Bali.",
+  },
   body: [
     "I work on both sides of the deploy. On one side: backend systems in PHP and Laravel, REST APIs in Go, and the frontend that consumes them. On the other: the Linux servers, Nginx configs, and TLS certificates that keep it all reachable.",
-    "Lately that means provisioning production servers for kala.surf and zentix.id, and teaching PHP and Laravel to the backend division at INSTIKI Developer Club — which is the fastest way I know to find out what you only half understand.",
+    "Lately that means provisioning production servers for kala.surf and zentix.id, and teaching PHP and Laravel to the backend division at INSTIKI Developer Club, which is the fastest way I know to find out what you only half understand.",
   ],
   skills: [
     {
-      index: "01",
       label: "Backend",
-      items: "PHP · Laravel · Eloquent ORM · Go · REST API",
+      primary: true,
+      items: ["PHP", "Laravel", "Go", "Node.js", "PostgreSQL", "MySQL", "Eloquent ORM", "REST API"],
     },
     {
-      index: "02",
       label: "DevOps",
-      items: "Linux · Nginx · SSL/TLS · Server security · Serverless AI API",
+      primary: true,
+      items: ["Linux", "Nginx", "SSL/TLS", "Server security", "Serverless AI API"],
     },
     {
-      index: "03",
       label: "Frontend",
-      items: "React · Tailwind CSS · HTML5 · CSS3",
+      primary: false,
+      items: ["React", "Next.js", "Tailwind CSS", "JavaScript", "Bootstrap", "HTML5", "CSS3"],
     },
     {
-      index: "04",
       label: "Tools",
-      items: "Git · GitHub · UI/UX design · PC troubleshooting",
+      primary: false,
+      items: ["Git", "GitHub", "Figma", "Postman", "Python", "UI/UX design", "PC troubleshooting"],
     },
-  ],
+  ] satisfies SkillGroup[],
 };
 
 export type Entry = {
@@ -126,45 +163,45 @@ export type Entry = {
 export const experience: Entry[] = [
   {
     org: "kala.surf",
-    period: "May 2026—Now",
+    period: "May 2026 – Now",
     role: "DevOps Engineer · Project based",
     description:
       "Configure and tune Linux environments for high availability, run Nginx for reverse proxying, load balancing and TLS, and architect serverless AI API deployments.",
   },
   {
     org: "zentix.id",
-    period: "Dec 2025—Now",
+    period: "Dec 2025 – Now",
     role: "DevOps Engineer · Project based",
     description:
       "Provision production Linux servers, route traffic between frontend and backend through Nginx, and keep them healthy with monitoring, log analysis and security hardening.",
   },
   {
     org: "KBS SMS",
-    period: "Jan—Jun 2026",
+    period: "Jan – Jun 2026",
     role: "Fullstack Developer Intern",
     description:
       "Built the core backend of a Learning Management System, designed its UI/UX layouts, and turned those mockups into responsive frontend components.",
   },
   {
     org: "INSTIKI Developer Club",
-    period: "Oct 2025—Jul 2026",
+    period: "Oct 2025 – Jul 2026",
     role: "Backend Mentor",
     description:
-      "Taught PHP fundamentals and OOP to the backend division, ran structured Laravel training — routing, controllers, Eloquent, CRUD — and coached members through REST API practice and Git collaboration.",
+      "Taught PHP fundamentals and OOP to the backend division, ran structured Laravel training (routing, controllers, Eloquent, CRUD), and coached members through REST API practice and Git collaboration.",
   },
   {
     org: "CV Avatar Solution",
-    period: "Oct 2022—Mar 2023",
+    period: "Oct 2022 – Mar 2023",
     role: "Web Developer Intern · IT Support",
     description:
-      "Designed and shipped interfaces for corporate client websites, and kept the office running — diagnosing hardware and software issues across workstations.",
+      "Designed and shipped interfaces for corporate client websites, and kept the office running by diagnosing hardware and software issues across workstations.",
   },
 ];
 
 export const education: Entry[] = [
   {
     org: "INSTIKI",
-    period: "2024—Now",
+    period: "2024 – Now",
     role: "Bachelor of Informatics Engineering",
     description:
       "Institut Bisnis dan Teknologi Indonesia, Denpasar. Studying software engineering fundamentals alongside the work above.",
@@ -172,7 +209,7 @@ export const education: Entry[] = [
 ];
 
 export const footer = {
-  headline: ["Have something", "in mind?"],
+  headline: "Have something in mind?",
   sub: "Let's build it.",
-  cta: "Get in touch",
+  cta: "Email me",
 };
