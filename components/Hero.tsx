@@ -6,13 +6,14 @@ import { hero, profile, projects } from "@/lib/content";
 
 const meta = [
   profile.fullName,
-  "Backend & DevOps engineer",
+  profile.role,
   `${profile.location}, WITA (UTC+8)`,
   "Available for remote work",
 ];
 
 export default function Hero() {
-  const shot = projects[0];
+  // a photograph, not a UI screenshot: the duotone and the crossing word need a dark, even image
+  const shot = projects.find((p) => p.title === "TISS Valley") ?? projects[0];
   // two lines, as the reference sets its title: "I build the parts / you don't see."
   const lines = [hero.headline.slice(0, -1).join(" "), hero.headline[hero.headline.length - 1]];
 
@@ -51,14 +52,14 @@ export default function Hero() {
             />
             {/* both copies span the full box, so the white copy's clip lines up with the block's 55% edge */}
             <p aria-hidden="true" className="cross-word absolute inset-x-0 bottom-[6%] pl-[4%] text-accent">
-              Portofolio
+              Portfolio
             </p>
             <p
               aria-hidden="true"
               className="cross-word absolute inset-x-0 bottom-[6%] pl-[4%] text-white"
               style={{ clipPath: "inset(0 45% 0 0)" }}
             >
-              Portofolio
+              Portfolio
             </p>
           </Reveal>
 

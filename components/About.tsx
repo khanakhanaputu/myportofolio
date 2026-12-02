@@ -94,7 +94,7 @@ function SkillRow({ group, groupIndex }: { group: SkillGroup; groupIndex: number
       <ul className="skill-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 md:col-span-9">
         {group.items.map((item, i) => (
           <li key={item} className="skill-cell">
-            <span aria-hidden="true" className="font-mono text-[11px] text-secondary tabular-nums">
+            <span aria-hidden="true" className="font-mono text-[12px] text-secondary tabular-nums">
               {String(groupIndex + 1)}.{String(i + 1).padStart(2, "0")}
             </span>
             {logos[item] && (

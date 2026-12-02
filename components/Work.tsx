@@ -10,7 +10,7 @@ export default function Work() {
       <HorizontalScroll
         header={
           <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-3 px-4 sm:px-6 md:flex-row md:items-end md:justify-between">
-            <Reveal as="h2" className="reveal-clip type-section heading-red bars">
+            <Reveal as="h2" className="reveal-clip type-section heading-red">
               Selected work
             </Reveal>
             <p className="max-w-xs text-[15px] text-secondary md:text-right">
@@ -19,8 +19,8 @@ export default function Work() {
           </div>
         }
       >
-        {projects.map((project, i) => (
-          <ProjectCard key={project.index} project={project} inverted={i === 1} />
+        {projects.map((project) => (
+          <ProjectCard key={project.index} project={project} inverted={project.role === "DevOps"} />
         ))}
       </HorizontalScroll>
     </section>

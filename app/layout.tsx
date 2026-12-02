@@ -4,6 +4,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 import "./globals.css";
 import { hero, profile } from "@/lib/content";
+import { siteUrl } from "@/lib/site";
 
 /** the one family: a tight grotesk in the Swiss tradition */
 const grotesk = Inter_Tight({
@@ -14,13 +15,16 @@ const grotesk = Inter_Tight({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${profile.name}, ${profile.role}`,
   description: hero.subline,
   openGraph: {
     title: `${profile.name}, ${profile.role}`,
     description: hero.subline,
     type: "website",
+    url: "/",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

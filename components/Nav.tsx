@@ -176,17 +176,18 @@ export default function Nav() {
             className="inline-flex min-h-11 items-center text-primary lg:col-span-3"
           >
             {/* centered in the 44px box, baseline-aligned inside it */}
-            <span className="flex items-baseline gap-2">
+            <span className="flex items-baseline gap-2 whitespace-nowrap">
               <span className="font-display text-[17px] font-bold tracking-[-0.03em]">{profile.name}</span>
-              <span className="hidden text-[13px] text-secondary xl:inline">Backend &amp; DevOps</span>
+              <span className="hidden text-[13px] text-secondary xl:inline">DevOps &amp; Fullstack</span>
             </span>
           </a>
 
           {/* columns 4-6: where and when, live */}
           <p className="hidden items-center gap-2 text-[13px] text-secondary lg:col-span-3 lg:flex">
             <span aria-hidden="true" className="size-1.5 bg-accent" />
-            <span>
-              Bali <BaliClock /> WITA · Open to remote work
+            {/* one line at every width: the remote note joins once the column is wide enough */}
+            <span className="whitespace-nowrap">
+              Bali <BaliClock /> WITA<span className="hidden xl:inline"> · Open to remote work</span>
             </span>
           </p>
 
@@ -205,7 +206,7 @@ export default function Nav() {
                       }`}
                     >
                       <span className="flex items-baseline gap-1.5">
-                        <span aria-hidden="true" className="font-mono text-[11px] text-secondary tabular-nums">
+                        <span aria-hidden="true" className="font-mono text-[12px] text-secondary tabular-nums">
                           {link.index}
                         </span>
                         <span data-label>{link.label}</span>

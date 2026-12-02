@@ -17,7 +17,7 @@ export const profile = {
   email: "putukhana29@gmail.com",
   socials: [
     { label: "LinkedIn", href: "https://linkedin.com/in/putu-khana" },
-    // TODO: add { label: "GitHub", href: "https://github.com/<username>" } once the username is known.
+    { label: "GitHub", href: "https://github.com/khanakhanaputu" },
     { label: "Email", href: "mailto:putukhana29@gmail.com" },
   ],
 };
@@ -25,7 +25,7 @@ export const profile = {
 export const hero = {
   headline: ["I build", "the parts", "you don’t see."],
   subline:
-    "Putu Khana, backend and DevOps engineer. I write the APIs, then set up the Linux servers they run on.",
+    "Putu Khana, DevOps and fullstack developer. I write the APIs, then set up the Linux servers they run on.",
 };
 
 /** the strip under the hero: three facts, all from the resume */
@@ -58,17 +58,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     index: "01",
-    title: "TISS Valley",
-    role: "Frontend",
-    site: "tissvalley.com",
-    summary:
-      "A marketing site for a six-villa wellness retreat in the rice terraces above Ubud. I built the frontend from the design: full-bleed photography, editorial type, and a reservation path that never gets in the way of the view.",
-    stack: ["React", "Tailwind CSS", "Responsive UI"],
-    image: tissvalley,
-    href: "https://tissvalley.com/",
-  },
-  {
-    index: "02",
     title: "ZENTIX",
     role: "DevOps",
     site: "zentix.id",
@@ -79,7 +68,7 @@ export const projects: Project[] = [
     href: "https://zentix.id/",
   },
   {
-    index: "03",
+    index: "02",
     title: "Kala Surf Booking",
     role: "Fullstack",
     site: "booking.kala.surf",
@@ -88,6 +77,17 @@ export const projects: Project[] = [
     stack: ["Laravel", "React", "Linux", "Nginx"],
     image: kalasurf,
     href: "https://booking.kala.surf/",
+  },
+  {
+    index: "03",
+    title: "TISS Valley",
+    role: "Frontend",
+    site: "tissvalley.com",
+    summary:
+      "A marketing site for a six-villa wellness retreat in the rice terraces above Ubud. I built the frontend from the design: full-bleed photography, editorial type, and a reservation path that never gets in the way of the view.",
+    stack: ["React", "Tailwind CSS", "Responsive UI"],
+    image: tissvalley,
+    href: "https://tissvalley.com/",
   },
 ];
 
@@ -107,6 +107,12 @@ export const logos: Record<string, string> = {
   Figma: "/logos/figma.svg",
   Postman: "/logos/postman.svg",
   Python: "/logos/python.svg",
+  Linux: "/logos/linux.svg",
+  Nginx: "/logos/nginx.svg",
+  Docker: "/logos/docker.svg",
+  "GitHub Actions": "/logos/githubactions.svg",
+  Git: "/logos/git.svg",
+  GitHub: "/logos/github.svg",
 };
 
 export type SkillGroup = {
@@ -138,7 +144,7 @@ export const about = {
     {
       label: "DevOps",
       primary: true,
-      items: ["Linux", "Nginx", "SSL/TLS", "Server security", "Serverless AI API"],
+      items: ["Linux", "Nginx", "Docker", "GitHub Actions", "SSL/TLS", "Server security", "Serverless AI API"],
     },
     {
       label: "Frontend",
@@ -148,7 +154,7 @@ export const about = {
     {
       label: "Tools",
       primary: false,
-      items: ["Git", "GitHub", "Figma", "Postman", "Python", "UI/UX design", "PC troubleshooting"],
+      items: ["Git", "GitHub", "Figma", "Postman", "Python", "UI/UX design"],
     },
   ] satisfies SkillGroup[],
 };

@@ -22,7 +22,6 @@
   --accent-hover: #d81f2c; /* white on it 5.06 */
   --on-accent: #ffffff;
   --on-block: #0d0d0d; /* small text on a red block: 4.67 */
-  --accent-wash: rgba(239, 41, 54, 0.28);
   --ink-button: #131313;
   --on-ink-button: #ffffff;
   --link: #0a0a0a; /* links are ink, always underlined, red on hover */
@@ -48,7 +47,6 @@
   --accent-hover: #ff7c86;
   --on-accent: #0d0d0d;
   --on-block: #0d0d0d; /* 6.39 */
-  --accent-wash: rgba(255, 90, 102, 0.25);
   --ink-button: #f2f2f2;
   --on-ink-button: #0a0a0a;
   --link: #f2f2f2;
@@ -297,40 +295,10 @@ button:disabled,
 }
 
 /* ---------------------------------------------------------------------------
-   Section headings: red, with the reference's pale red bars behind and a + mark
+   Section headings: red, plain
 --------------------------------------------------------------------------- */
 
 .heading-red {
-  color: var(--accent);
-}
-
-.bars {
-  position: relative;
-  isolation: isolate;
-}
-
-.bars::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -0.05em;
-  bottom: -0.05em;
-  left: 0.25em;
-  width: min(100%, 4.4em);
-  background: repeating-linear-gradient(
-    90deg,
-    var(--accent-wash) 0 0.62em,
-    transparent 0.62em 1.15em
-  );
-}
-
-.bars::after {
-  content: "+";
-  position: absolute;
-  top: -0.35em;
-  left: calc(min(100%, 4.4em) + 0.5em);
-  font-size: 0.32em;
-  font-weight: 400;
   color: var(--accent);
 }
 
@@ -527,14 +495,14 @@ button:disabled,
   transform: translateX(-50%);
   background: var(--browser-url);
   color: var(--browser-url-text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
 }
 
 @media (max-width: 480px) {
   .browser-bar {
-    height: 22px;
+    height: 26px;
     padding: 0 8px;
   }
   .browser-lights > span {
@@ -545,8 +513,8 @@ button:disabled,
     gap: 4px;
   }
   .browser-url {
-    height: 15px;
-    font-size: 9px;
+    height: 18px;
+    font-size: 12px;
   }
 }
 
@@ -655,8 +623,8 @@ button:disabled,
 
 .reveal.reveal-clip[data-visible="true"] {
   transform: none;
-  /* opened wide enough to show the bars and the + mark around red headings */
-  clip-path: inset(-0.6em -2em -0.3em -1em);
+  /* opened a little past the box so descenders are not clipped */
+  clip-path: inset(-0.3em -0.5em -0.3em -0.5em);
 }
 
 /* Press feedback on pointer-down, instant */

@@ -7,7 +7,7 @@ export default function Experience() {
     <section id="experience" className="mx-auto max-w-[1100px] px-4 py-section sm:px-6 md:py-section-lg">
       <div className="grid gap-12 md:grid-cols-[1fr_1.6fr] md:gap-20">
         <div className="md:sticky md:top-32 md:self-start">
-          <Reveal as="h2" className="reveal-clip type-section heading-red bars">
+          <Reveal as="h2" className="reveal-clip type-section heading-red">
             Experience
           </Reveal>
           <p className="mt-4 text-[17px] text-secondary">

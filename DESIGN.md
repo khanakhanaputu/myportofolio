@@ -2,7 +2,7 @@
 
 Portfolio of Putu Khana, backend and DevOps engineer. Readers are recruiters and clients who skim, then open the live sites.
 
-**Direction:** Swiss, after the owner's reference https://swiss-design.fun/ (measured from the rendered page: Neue Montreal 500 for display, 400 for text; ink `#131313`, red `#ef2936`, white). White, ink and one red; red display headings; red blocks printed over black-and-white photographs; a field of red dots; pale red bars behind section titles; ruled sub-sections; square corners. This branch exists to compare against the monochrome sage version on `redesign/sage-portfolio`.
+**Direction:** Swiss, after the owner's reference https://swiss-design.fun/ (measured from the rendered page: Neue Montreal 500 for display, 400 for text; ink `#131313`, red `#ef2936`, white). White, ink and one red; red display headings; red blocks printed over black-and-white photographs; a field of red dots; ruled sub-sections; square corners. This branch exists to compare against the monochrome sage version on `redesign/sage-portfolio`.
 
 Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
 
@@ -15,8 +15,8 @@ Dial: ENERGY 3 / RHYTHM 2 / MOTION 3
 | Inter Tight for everything, headings at weight 500 | The reference uses Neue Montreal, a commercial face; Inter Tight is the closest open grotesk. One family, as Swiss asks. |
 | Square corners everywhere | Swiss geometry; radius tokens are set to 0. |
 | Hairline rules in ink | The grid made visible: meta row, hero divider, project rows, facts strip, footer. |
-| Hero: two-line red heading; meta text on a red dot field; a red block with the TISS Valley photograph printed over it and "Portofolio" crossing the block edge | The reference's opening composition, built from real material (a site the owner built). The photo uses `mix-blend-mode: luminosity`: gray over the page in both themes, red over the block. The crossing word is two copies, the white one clipped to the block's 55% edge, so the switch is exact at every width. |
-| Section headings in red with pale red bars and a + mark | The reference's "Creative inspiration" treatment. |
+| Hero: two-line red heading; meta text on a red dot field; a red block with the TISS Valley photograph printed over it and "Portfolio" crossing the block edge | The reference's opening composition, built from real material (a site the owner built). The photo uses `mix-blend-mode: luminosity`: gray over the page in both themes, red over the block. The crossing word is two copies, the white one clipped to the block's 55% edge, so the switch is exact at every width. |
+| Section headings in plain red, no bars behind | The reference's pale red bars read as highlighted text on review, so they were dropped. |
 | What I work with: group title and count on the left, a modular grid of equal cells on the right (index, name, logo) | Every item gets the same cell whether or not it has a logo, so the rhythm never breaks. Logos sit in grayscale so brand colors don't fight the red, and return to color on hover. The lattice is drawn by cell borders, so a short last row leaves space, not a gray block. |
 | Desktop nav on the 12-column grid: name and role, live Bali time and availability, numbered links, Contact | Fills the bar with real information instead of empty space. A red marker slides to the active link; a red rule along the bottom shows how far down the page you are. |
 | Nav hides while scrolling down, returns on any upward scroll, near the top edge, on keyboard focus, and right after a nav click | Keeps the pinned work gallery clear while still being one gesture away. |
