@@ -33,12 +33,16 @@ export default function Nav() {
       .map((l) => document.querySelector<HTMLElement>(l.href))
       .filter((el): el is HTMLElement => el !== null);
 
+    // an entry only reports sections whose state changed, so keep every section's state:
+    // when About leaves the band, a tall Work section already inside it has no entry of its own
+    const inside = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (visible) setActive(`#${visible.target.id}`);
+        entries.forEach((e) => (e.isIntersecting ? inside.add(e.target) : inside.delete(e.target)));
+        const current = targets
+          .filter((t) => inside.has(t))
+          .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+        if (current) setActive(`#${current.id}`);
       },
       { rootMargin: "-40% 0px -55% 0px" },
     );
