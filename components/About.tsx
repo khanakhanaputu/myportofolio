@@ -19,7 +19,7 @@ export default function About() {
 
             <Image
               src="/khana.png"
-              alt={profile.fullName}
+              alt={`Portrait of ${profile.fullName}, ${profile.role} in Bali`}
               width={1086}
               height={1448}
               sizes="(max-width: 640px) 70vw, 520px"
